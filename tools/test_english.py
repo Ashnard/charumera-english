@@ -1,0 +1,70 @@
+"""Tests for the English font, the line wrapping and the executable patch.
+
+    python -X utf8 tools/test_english.py
+"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build  # noqa: E402
+import font  # noqa: E402
+import script  # noqa: E402
+from extract import find_image, rows  # noqa: E402
+from formats import EXE_HEADER, EXE_LOAD, Cvf, Disc  # noqa: E402
+
+# address ranges asm/text.asm may change
+CODE = [(0x158100, 0x158108), (0x158140, 0x158148), (0x1581CC, 0x1581E0), (0x15829C, 0x1582A8), (0x1582C4, 0x1582C8),
+        (0x16985C, 0x169D80), (0x16A004, 0x16A018), (0x16A10C, 0x16A110), (0x1BCCA0, 0x1BCCA8)]
+
+
+class English(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.disc, cls.glyphs = Disc(find_image()), font.load()
+
+    def test_codes_are_distinct_and_valid(self):
+        codes = [font.code(c) for c in self.glyphs]
+        self.assertEqual(len(set(codes)), len(self.glyphs))
+        self.assertNotIn(0x7F, [c & 255 for c in codes])
+        self.assertEqual(font.code(" "), 0x8540)  # CODE_SPACE in asm/text.asm
+
+    def test_font_cells(self):
+        old = Cvf(self.disc.read("RAHMEN/KITCHEN.CVF"))[0]
+        new = font.patch(old, self.glyphs)
+        a, b = (font.cell_index(c) * font.CELL for c in (0x8540, 0x8640))
+        self.assertEqual((old[:a], old[b:]), (new[:a], new[b:]))
+        self.assertFalse(any(any(px[font.HEIGHT]) for px, _ in self.glyphs.values()))
+
+    def test_encode(self):
+        self.assertEqual(font.encode("Hi\nラ—"), b"Hi\r\n\x83\x89" + font.code("—").to_bytes(2, "big"))
+
+    def test_wrap(self):
+        lines = script.wrap("one two three four five six seven eight nine ten eleven twelve\nend", self.glyphs, 100)
+        self.assertTrue(all(font.width(s, self.glyphs) <= 100 for s in lines))
+        self.assertEqual(" ".join(lines).split()[-1], "end")
+        self.assertEqual(lines[-1], "end")
+
+    def test_balloon_limits(self):
+        for text in ("\n".join("abcdefg"), "W" * 60, "Q@?a@?b@?c@?d"):
+            with self.assertRaises(ValueError):
+                script.balloon("X", text, self.glyphs)
+
+    def test_script_ids_exist(self):
+        known = {r["id"] for f in rows(self.disc).values() for r in f}
+        self.assertEqual(set(script.read()) - known, set())
+        script.changes(self.glyphs)
+
+    def test_code_patch_stays_in_its_ranges(self):
+        build.BUILD.mkdir(exist_ok=True)
+        old = self.disc.read("RAHMEN/SLPS_024.15")
+        new = build.patch_exe(old, self.glyphs)
+        self.assertEqual(len(old), len(new))
+        for i in range(len(old)):
+            if old[i] != new[i]:
+                a = i - EXE_HEADER + EXE_LOAD
+                self.assertTrue(any(s <= a < e for s, e in CODE), hex(a))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -6,9 +6,9 @@ import struct
 
 SECTOR, DATA_OFF, DATA_LEN = 2352, 24, 2048
 
-# Characters the developers added at unused Shift-JIS codes. The glyphs were identified from context; 84D0 (only in
+# Characters the developers added at unused Shift-JIS codes. Identified from the glyphs and their context. 84D0 (only in
 # the kanji name-entry list) is a guess.
-CUSTOM = {0x8397: "ゔ", 0x84CD: "贅", 0x84CE: "丼", 0x84CF: "拉", 0x84D0: "奢", 0x84D1: "蠣",
+CUSTOM = {0x8397: "ゔ", 0x84CD: "贅", 0x84CE: "丼", 0x84CF: "拉", 0x84D0: "炒", 0x84D1: "蠣",
           0x84D2: "澤", 0x84D3: "眞"}
 
 

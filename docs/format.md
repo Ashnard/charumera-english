@@ -45,6 +45,18 @@ each `EVT_DATA` entry is a container too.
   `98xx`. Glyphs come from the BIOS font (`0x178BF4`) unless the font object names its own data.
 - `FC_24_16.CVF` holds 24x24 4bpp glyphs, 288 bytes each. Their order and where they are used are still unknown.
 
+## English text (this patch)
+
+- The dialogue font is entry 0 of `KITCHEN.CVF`: 72-byte cells, 12x12 at 4bpp with the left pixel in the high half, one
+  per Shift-JIS code from 8140 to 9872. The game draws the first 11 rows. Row 85xx is empty in the original and holds
+  the English letters.
+- ASCII bytes in a string become codes 85xx in the drawing code, each with its own advance. Spaces only move the pen.
+  `@?` and CR LF keep their meaning. See `asm/text.asm`.
+- Four text objects share the drawing code: 0 item information and save windows, 1 sign and ramen labels and town
+  information, 2 balloons and staff roll, 3 name entry and save list. Their glyph limits are four halfwords at 0x1BCCA0
+  (originally 96, 96, 128, 160).
+- A balloon holds 228 pixels by 6 rows. Choices are indented, which costs 24 pixels.
+
 ## Memory
 The game's heap runs from 0x10000 to 0x150000 with 16-byte block headers. The largest free block was 305 KB in the
 first event and 217 KB in the kitchen menu; other modes are not measured yet.

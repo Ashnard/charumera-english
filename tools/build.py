@@ -2,8 +2,9 @@
 
     python -X utf8 tools/build.py --identity   rebuild with no edits; must equal the original byte for byte
     python -X utf8 tools/build.py --marker     Japanese replaced by numbered full-width lines, for testing
+    python -X utf8 tools/build.py --english    the translation in script/*.tsv
 
-Needs mkpsxiso 2.30 in tools/mkpsxiso/. Output goes to build/.
+Needs mkpsxiso 2.30 in tools/mkpsxiso/ and, for --english, armips 0.11 in tools/armips/. Output goes to build/.
 """
 import argparse
 import shutil
@@ -12,6 +13,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import font  # noqa: E402
+import script  # noqa: E402
 from extract import ROOT, SHA1, check_image, containers, find_image, japanese  # noqa: E402
 from formats import DATA_LEN, Cvf, Disc  # noqa: E402
 
@@ -58,6 +61,26 @@ def script_files(disc, changes):
     return out
 
 
+def patch_exe(exe, glyphs):
+    """The game's executable with the English text code from asm/text.asm."""
+    armips = ROOT / "tools" / "armips" / "armips.exe"
+    armips = str(armips) if armips.exists() else shutil.which("armips") or sys.exit("armips 0.11 not found in tools/armips/")
+    (BUILD / "slps.in").write_bytes(exe)
+    (BUILD / "widths.bin").write_bytes(font.advances(glyphs))
+    (BUILD / "slps.out").unlink(missing_ok=True)
+    run(armips, "-root", str(BUILD), "-erroronwarning", str(ROOT / "asm" / "text.asm"))
+    return (BUILD / "slps.out").read_bytes()
+
+
+def english_files(disc):
+    glyphs = font.load()
+    kitchen = Cvf(disc.read("RAHMEN/KITCHEN.CVF"))
+    out = script_files(disc, script.changes(glyphs))
+    out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)})
+    out["RAHMEN/SLPS_024.15"] = patch_exe(disc.read("RAHMEN/SLPS_024.15"), glyphs)
+    return out
+
+
 def markers(disc):
     """Every event line becomes its own id in full-width letters, plus a full-width ruler where the file has room."""
     changes = {}
@@ -76,23 +99,25 @@ def markers(disc):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--image")
-    ap.add_argument("--identity", action="store_true")
-    ap.add_argument("--marker", action="store_true")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    for m in ("identity", "marker", "english"):
+        mode.add_argument(f"--{m}", dest="mode", action="store_const", const=m)
     a = ap.parse_args()
-    if a.identity == a.marker:
-        ap.error("choose --identity or --marker (the English script does not exist yet)")
     image = find_image(a.image)
     check_image(image)
     disc = Disc(image)
     unpack(image)
-    for path, data in script_files(disc, markers(disc) if a.marker else {}).items():
+    if a.mode == "english":
+        files = english_files(disc)
+    else:
+        files = script_files(disc, markers(disc) if a.mode == "marker" else {})
+    for path, data in files.items():
         (BUILD / "tree" / path).write_bytes(data)
-    name = "identity" if a.identity else "marker"
-    run(tool("mkpsxiso"), "-y", "-o", f"{name}.bin", "-c", f"{name}.cue", "layout.xml")
-    if a.identity:
+    run(tool("mkpsxiso"), "-y", "-o", f"{a.mode}.bin", "-c", f"{a.mode}.cue", "layout.xml")
+    if a.mode == "identity":
         check_image(BUILD / "identity.bin")
         print("identical to the original:", SHA1)
-    print(BUILD / f"{name}.bin")
+    print(BUILD / f"{a.mode}.bin")
 
 
 if __name__ == "__main__":

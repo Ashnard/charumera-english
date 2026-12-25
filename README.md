@@ -9,14 +9,17 @@ sha1 `dd9dc5cb453ae5f4336e9fcc7977feed55dae552`.
 ## Working on it
 
 1. Put the image in a folder named `Charumera (Japan)` here.
-2. Unpack [mkpsxiso 2.30](https://github.com/Lameguy64/mkpsxiso/releases/tag/v2.30) into `tools/mkpsxiso/`.
+2. Unpack [mkpsxiso 2.30](https://github.com/Lameguy64/mkpsxiso/releases/tag/v2.30) into `tools/mkpsxiso/` and
+   [armips 0.11](https://github.com/Kingcom/armips) into `tools/armips/`.
 3. Run the tools with Python 3.10 or later:
 
 | Command | Does |
 |---|---|
 | `python -X utf8 tools/test_formats.py` | checks the format code against your disc |
+| `python -X utf8 tools/test_english.py` | checks the font, line wrapping and code patch |
 | `python -X utf8 tools/extract.py` | writes the Japanese script to `work/jp/` |
 | `python -X utf8 tools/build.py --identity` | rebuilds the disc and compares it with the original |
 | `python -X utf8 tools/build.py --marker` | builds a test disc with numbered event lines |
+| `python -X utf8 tools/build.py --english` | builds the disc with the English lines from `script/` |
 
 Disc formats are described in [docs/format.md](docs/format.md).
