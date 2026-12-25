@@ -15,3 +15,13 @@
 - 宮本美也子 Miyamoto Miyako is the landlady. 海野太助 Umino Tasuke: fisherman. なつみ Natsumi, "Nacchan": officer's niece.
 - チャルメラおじさん the Charumera Man. 伝説の七つ道具 the Legendary Seven Tools. なると町ラーメンチャンピオン決定戦 Naruto Town Ramen Championship.
 - "You got an ingredient: X." Ingredient names in script/ITEMS.tsv. Fortune chant: "The signs may be right, the signs may be wrong... KAAAH!"
+- コガラシ先生 Mr. Kogarashi: hot-blooded teacher, always broke, "INTENSELY moved!", "Ha ha ha!". ナルト・トラッカーズ Naruto Truckers.
+- 裸山大五郎 Hadakayama Daigoro: sumo club captain, "Osu!", "Much obliged!", "sir". ボリュームラーメン Volume Ramen.
+- 雲菜和尚 Reverend Unsai: sly, hungry monk, lofty speech, laughs "Hoh hoh hoh", ends in "KAAAH!".
+- 成田金蔵 Narita Kinzo: loud rich man, "Gwa ha ha!". 源三 Genzo: inventor, his old classmate, loves げき辛 super spicy ramen.
+- 流し満貫の竜吉 Drifting Mangan Ryukichi. 金ぱくラーメン Gold Leaf Ramen.
+- 松ちゃん Matsu (Matsukichi): homesick laborer, country speech ("ain't", "mighty", "gonna"). 牛モツラーメン beef offal ramen.
+- 留野 Tomeno = 留吉 "Haneman" Tomekichi, Ryukichi's little brother; calls him "big brother".
+- 小石屋 Koishiya: gruff old soba man. "Koishi" = pebble / missing somebody; おいしや "Oishiya", the tasty shop.
+- 球太 Kyuta: baseball kid, "mister", "Make it a fastball!!" 八百屋 the grocery. 駅前商店街 Station Shopping Street. 市役所通り City Hall Street. 駅前百貨店 Station Department Store.
+- The Baika and Raimeiken owners go by their shops' names: "Baika", "Mr. Raimeiken". The Tamaya landlady is addressed as "ma'am".
