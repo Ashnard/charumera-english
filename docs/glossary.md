@@ -25,3 +25,6 @@
 - 小石屋 Koishiya: gruff old soba man. "Koishi" = pebble / missing somebody; おいしや "Oishiya", the tasty shop.
 - 球太 Kyuta: baseball kid, "mister", "Make it a fastball!!" 八百屋 the grocery. 駅前商店街 Station Shopping Street. 市役所通り City Hall Street. 駅前百貨店 Station Department Store.
 - The Baika and Raimeiken owners go by their shops' names: "Baika", "Mr. Raimeiken". The Tamaya landlady is addressed as "ma'am".
+- 満腹寺 Manpuku Temple. 精進料理 temple food, 精進ラーメン temple ramen. なると城のまいぞう金 the buried treasure of Naruto Castle.
+- 花子 Hanako = ちぬちぬ Chinu-Chinu: little tanuki, w for r, "Fank you", "Mister". タヌキ親父 "sly old tanuki". Her mother is polite.
+- 海野太助's son: "Dad". Unsai calls the old man "good sir"; the antique dealer says "my good man".
