@@ -85,7 +85,8 @@ def balloon(key, text, glyphs):
     rows = sum(map(len, parts))
     wide = [r for i, p in enumerate(parts) for r in p if font.width(r, glyphs) > (CHOICE if i else BOX)]
     drawn = sum(len(r.replace(" ", "")) for p in parts for r in p)
-    if wide or rows > ROWS or drawn > GLYPHS or len(choices) > 3:
+    long_prompt = choices and len(parts[0]) > 1  # such a balloon moves below the speaker, its tail across the text
+    if wide or rows > ROWS or drawn > GLYPHS or len(choices) > 3 or long_prompt:
         raise ValueError(f"{key}: {rows} rows, {drawn} glyphs, {len(choices)} choices, too wide: {wide}")
     return "@?".join("\n".join(p) for p in parts)
 
