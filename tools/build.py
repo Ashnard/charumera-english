@@ -18,6 +18,7 @@ import font  # noqa: E402
 import gfx  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
+import streets  # noqa: E402
 from extract import ROOT, SHA1, check_image, containers, find_image, japanese, rows  # noqa: E402
 from formats import DATA_LEN, Cvf, Disc, put_items  # noqa: E402
 
@@ -95,7 +96,11 @@ def english_files(disc):
     pictures, titles = gfx.build(kitchen, glyphs)
     out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)} | pictures)
     scenes = Cvf(disc.read("RAHMEN/EV_BG.CVF"))
-    out["RAHMEN/EV_BG.CVF"] = scenes.build(gfx.build_scenes(scenes, glyphs))
+    pictures = gfx.build_scenes(scenes, glyphs)
+    streets.shops(scenes, pictures, glyphs)
+    out["RAHMEN/EV_BG.CVF"] = scenes.build(pictures)
+    town = Cvf(disc.read("RAHMEN/TOWN_DAT.CVF"))
+    out["RAHMEN/TOWN_DAT.CVF"] = town.build(streets.build(town, glyphs))
     out["RAHMEN/SLPS_024.15"] = patch_exe(put_items(disc.read("RAHMEN/SLPS_024.15"), changes.get("ITEM", {})), glyphs, pieces, widths,
                                           titles)
     return out

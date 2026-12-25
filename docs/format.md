@@ -109,4 +109,14 @@ halfwords: u, v, width, height, centre x, centre y, texture page, 0. The last pi
 
 EV_BG.CVF: entries 0 to 59 are street foregrounds, 60 to 87 full-screen pictures for scenes (320x240, 8 bits, own palette).
 tools/gfx.py letters the shop signs in 61, 66, 68, 71, 72, 74, 76 and 82, and the title cards 73, 84, 86 and 87.
-Small painted signs in the street scenery (TOWN_DAT.CVF) stay Japanese.
+tools/streets.py adds the price tags and menu boards of 63 and 64 and the cloths of 68, 71 and 72.
+
+TOWN_DAT.CVF: 21 streets of 17 entries each.
++0 pieces (u16 VRAM x, y, u8 width, height, x and y offset); +1 cells (s16 x, y, u16 piece, u16 look: bits 8-9 = 1 for
+8 bit, low 5 bits = palette row, counted from VRAM line 480); +2 to +4 layouts for pictures 0 to 2 (layers of x, y, cell
+in the low 11 bits and count above); +5 to +13 palettes (256 wide, first row at line 481; four for picture 0, three for 1,
+two for 2: the hours of the evening); +14 to +16 pictures (1280x256, 8 bits, at VRAM 384,0; their own palette is not used).
+The pictures share pieces, but some boards are drawn a few pixels away in the later ones, and closed shops lose their cloths.
+tools/streets.py letters the signs. A new texel takes the number that is right in all palettes of its picture. Left in
+Japanese: the small print of wall posters, a torn danger notice (streets 18, 20), and the festival stalls and lanterns of
+street 2, which no layout shows.

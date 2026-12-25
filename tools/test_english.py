@@ -14,6 +14,7 @@ import font  # noqa: E402
 import gfx  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
+import streets  # noqa: E402
 from debug.scenes import scenes  # noqa: E402
 from extract import containers, find_image, rows  # noqa: E402
 from formats import EXE_HEADER, EXE_LOAD, Cvf, Disc, items, put_items  # noqa: E402
@@ -173,6 +174,20 @@ class English(unittest.TestCase):
                 if old != new:
                     y, x = divmod(k, a.w)
                     self.assertTrue(any(l <= x < l + w and t <= y < t + h for l, t, w, h in places), (i, x, y))
+
+    def test_street_signs_change_only_their_places(self):
+        cvf = Cvf(self.disc.read("RAHMEN/TOWN_DAT.CVF"))
+        done = streets.build(cvf, self.glyphs)
+        self.assertEqual(len(done), 3 * len(streets.SIGNS))
+        for i, data in done.items():
+            a, b = gfx.Picture(cvf[i]), gfx.Picture(data)
+            self.assertEqual((len(data), data[:a.at]), (len(cvf[i]), cvf[i][:a.at]))
+            free = bytearray(a.w * a.h)
+            for sign in streets.at_hour(i // streets.ENTRIES, i % streets.ENTRIES - 14):
+                for x, y, w, h in (sign[:4], *sign[7:]):
+                    for row in range(y, y + h):
+                        free[row * a.w + x:row * a.w + x + w] = bytes([1]) * w
+            self.assertTrue(all(f or old == new for f, old, new in zip(free, a.px, b.px)), i)
 
     def test_brush_titles_lie_in_their_pages(self):
         titles = gfx.build(Cvf(self.disc.read("RAHMEN/KITCHEN.CVF")), self.glyphs)[1]
