@@ -4,7 +4,13 @@ An unofficial English fan translation of *Charumera* (チャルメラ), a 1999 P
 (SLPS-02415). It is a patch for your own disc image.
 
 **Version 0.9.** The story, menus, pictures, street signs and credits are in English. Nobody has yet played it from beginning to
-end, so reports are welcome.
+end, so [reports are welcome](https://github.com/Ashnard/charumera-english/issues).
+
+**[Download the patch](https://github.com/Ashnard/charumera-english/releases)**
+
+| ![Title screen](docs/screenshots/title.png) | ![The old man opens his ramen stall](docs/screenshots/opening.png) | ![A customer asks for help](docs/screenshots/customer.png) |
+|---|---|---|
+| ![Choosing ingredients in the kitchen](docs/screenshots/kitchen.png) | ![Town map](docs/screenshots/map.png) | ![Pulling the stall through town](docs/screenshots/street.png) |
 
 ## Patching
 
