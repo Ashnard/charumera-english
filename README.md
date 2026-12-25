@@ -46,9 +46,11 @@ People keep their Japanese names, family name first where both are given.
 
 - Still Japanese: small print on wall posters and notices, a torn danger notice, a few tiny shop signs in the opening movie,
   and single characters used as emblems.
-- The game's short sound clips have not been checked for speech, and nothing is subtitled.
+- There are no subtitles, as no spoken lines were found. All 159 sound samples and both music tracks were checked by their
+  spectrograms, not by ear. The street background has faint voices in it, too blurred to read as words.
 - Some names in the staff credits are guesses, because the characters can be read in more than one way.
-- Six scenes that nothing in the game seems to lead to stop when forced open. The original disc stops there too.
+- Six scenes that nothing in the game seems to lead to stop when forced open, and a seventh stops after it has ended. The
+  original disc does the same.
 
 ### Testing
 

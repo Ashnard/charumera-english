@@ -121,6 +121,14 @@ tools/streets.py letters the signs. A new texel takes the number that is right i
 Japanese: the small print of wall posters, a torn danger notice (streets 18, 20), and the festival stalls and lanterns of
 street 2, which no layout shows.
 
+## Sound (RMN_SND0.CVF)
+
+- Entries 0 to 93 are 47 sound banks, each a VAB header and its samples; 94 to 124 are sequences (SEQ) that play them.
+- Native 0x1D loads bank n - 1 and 0x1F a sequence. Only `initialize`, `yataimode`, `hyoukamode`, `eventexec` and
+  `soundmanage` call it; `soundmanage` takes the street's banks from `mapsound`, by area and time of day.
+- Banks 0 to 8 are music and menu sounds, the rest effects and street background. Bank 39, a loop of many voices at once, is
+  never loaded. No sample looks like a spoken line. The opening's track is the ending's music with street sounds over it.
+
 ## The opening movie (OP15S37P.STR)
 
 1,360 pictures of 320x240 in bitstream version 3, 8 or 9 sectors each, with XA sound between them. Frames 1231 to 1355 show the
