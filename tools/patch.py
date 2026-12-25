@@ -51,7 +51,7 @@ class Index:
         self.data = data
         words = np.frombuffer(data, "<u8", len(data) // K * 4).reshape(-1, 4)
         hashes = self.mix(words)
-        varied = (words != words[:, :1]).any(1)  # fills and short patterns are not worth copying
+        varied = (words != (words[:, :1] & np.uint64(255)) * np.uint64(0x0101010101010101)).any(1)  # not one byte repeated
         self.where = np.flatnonzero(varied)
         order = np.argsort(hashes[self.where], kind="stable")
         self.where, self.hashes = self.where[order], hashes[self.where][order]

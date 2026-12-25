@@ -3,6 +3,7 @@
 *.cue
 *.iso
 *.xdelta
+*.bps
 /Charumera (Japan)/
 /build/
 /work/
