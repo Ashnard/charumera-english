@@ -80,4 +80,8 @@ def advances(glyphs):
 
 
 def width(line, glyphs):
-    return sum(glyphs[c][1] if c in glyphs else 12 for c in line)
+    total = 0
+    for c in line:
+        g = glyphs.get(c)
+        total += g[1] if g else 12
+    return total

@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entry  # noqa: E402
 import font  # noqa: E402
+import gfx  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
 from extract import ROOT, SHA1, check_image, containers, find_image, japanese, rows  # noqa: E402
@@ -54,6 +55,7 @@ def script_files(disc, changes, glyphs=None):
             data = rps.programs[entry.DATA].strings()
             changes = changes | {"MAIN": changes["MAIN"] | {entry.DATA: entry.strings(glyphs, data)}}
             entry.patch(rps, glyphs)
+            gfx.patch(rps)
         new = rps.build(changes.get(name, {}))
         limit = MAIN_LIMIT if name == "MAIN" else EVENT_LIMIT
         size = -(-len(new) // DATA_LEN) * DATA_LEN
@@ -67,7 +69,7 @@ def script_files(disc, changes, glyphs=None):
     return out
 
 
-def patch_exe(exe, glyphs, pieces, signs):
+def patch_exe(exe, glyphs, pieces, signs, titles):
     """The game's executable with the English text code from asm/text.asm."""
     armips = ROOT / "tools" / "armips" / "armips.exe"
     armips = str(armips) if armips.exists() else shutil.which("armips") or sys.exit("armips 0.11 not found in tools/armips/")
@@ -76,6 +78,7 @@ def patch_exe(exe, glyphs, pieces, signs):
     (BUILD / "dict.bin").write_bytes(pack.table(pieces))
     for name, data in zip(("signs.bin", "names.bin"), entry.tables(glyphs, signs)):
         (BUILD / name).write_bytes(data)
+    (BUILD / "titles.bin").write_bytes(titles)
     (BUILD / "slps.out").unlink(missing_ok=True)
     run(armips, "-root", str(BUILD), "-erroronwarning", str(ROOT / "asm" / "text.asm"))
     return (BUILD / "slps.out").read_bytes()
@@ -89,8 +92,10 @@ def english_files(disc):
     signs = Cvf(disc.read("RAHMEN/FC_24_16.CVF"))
     blocks, widths = entry.sign_font(signs)
     out["RAHMEN/FC_24_16.CVF"] = signs.build(blocks)
-    out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)})
-    out["RAHMEN/SLPS_024.15"] = patch_exe(put_items(disc.read("RAHMEN/SLPS_024.15"), changes.get("ITEM", {})), glyphs, pieces, widths)
+    pictures, titles = gfx.build(kitchen, glyphs)
+    out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)} | pictures)
+    out["RAHMEN/SLPS_024.15"] = patch_exe(put_items(disc.read("RAHMEN/SLPS_024.15"), changes.get("ITEM", {})), glyphs, pieces, widths,
+                                          titles)
     return out
 
 

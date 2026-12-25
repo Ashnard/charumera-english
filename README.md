@@ -11,7 +11,7 @@ sha1 `dd9dc5cb453ae5f4336e9fcc7977feed55dae552`.
 1. Put the image in a folder named `Charumera (Japan)` here.
 2. Unpack [mkpsxiso 2.30](https://github.com/Lameguy64/mkpsxiso/releases/tag/v2.30) into `tools/mkpsxiso/` and
    [armips 0.11](https://github.com/Kingcom/armips) into `tools/armips/`.
-3. Run the tools with Python 3.10 or later:
+3. Install Pillow (`pip install pillow`), which redraws the pictures. Run the tools with Python 3.10 or later:
 
 | Command | Does |
 |---|---|

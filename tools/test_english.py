@@ -2,6 +2,7 @@
 
     python -X utf8 tools/test_english.py
 """
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -10,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import entry  # noqa: E402
 import font  # noqa: E402
+import gfx  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
 from debug.scenes import scenes  # noqa: E402
@@ -21,7 +23,10 @@ CODE = [(0x158100, 0x158108), (0x158140, 0x158148), (0x1581CC, 0x1581E0), (0x158
         (0x16985C, 0x169D80), (0x16A004, 0x16A018), (0x16A10C, 0x16A110), (0x1BCCA0, 0x1BCCA8),
         # typed names, the bowl counter of the save list, the shop sign, the starting names
         (0x16A174, 0x16A1F8), (0x16A1FC, 0x16A2D0), (0x1767F4, 0x176BB0), (0x177368, 0x17765C),
-        (0x15EDE0, 0x15EDE8), (0x150508, 0x150548), (0x19E094, 0x19E0AE)]
+        (0x15EDE0, 0x15EDE8), (0x150508, 0x150548), (0x19E094, 0x19E0AE),
+        # "Japan's best": counter and titles
+        (0x16BC10, 0x16BC14), (0x16BCB0, 0x16BCB4), (0x16BCC8, 0x16BCCC), (0x16BCFC, 0x16BD00),
+        (0x16BD64, 0x16BD68), (0x171B58, 0x171B88), (0x19E3C8, 0x19E6C8)]
 
 
 class English(unittest.TestCase):
@@ -100,7 +105,7 @@ class English(unittest.TestCase):
     def test_code_patch_stays_in_its_ranges(self):
         build.BUILD.mkdir(exist_ok=True)
         old = self.disc.read("RAHMEN/SLPS_024.15")
-        new = build.patch_exe(old, self.glyphs, (), [8] * 95)
+        new = build.patch_exe(old, self.glyphs, (), [8] * 95, b"\1" * 768)
         self.assertEqual(len(old), len(new))
         for i in range(len(old)):
             if old[i] != new[i]:
@@ -129,6 +134,28 @@ class English(unittest.TestCase):
             self.assertLessEqual(set(new.relocs), set(p.relocs))
         with self.assertRaises(ValueError):  # a second pass finds other bytes
             entry.patch(rps, self.glyphs)
+
+    def test_pictures_keep_their_shape(self):
+        cvf = Cvf(self.disc.read("RAHMEN/KITCHEN.CVF"))
+        new, titles = gfx.build(cvf, self.glyphs)
+        self.assertEqual(len(titles), 48 * 16)
+        for i, data in new.items():
+            self.assertEqual(len(data), len(cvf[i]))
+            self.assertNotEqual(data, cvf[i])
+            if i not in (3, 4, 28):  # header, palette and position stay; no colour the picture did not have
+                a, b = gfx.Picture(cvf[i]), gfx.Picture(data)
+                self.assertEqual(cvf[i][:a.at], data[:a.at])
+                if a.mode == 1:
+                    self.assertLessEqual(set(b.px), set(a.px))
+
+    def test_brush_titles_lie_in_their_pages(self):
+        titles = gfx.build(Cvf(self.disc.read("RAHMEN/KITCHEN.CVF")), self.glyphs)[1]
+        for k in range(48):
+            u, v, w, h, x, y, page, _ = struct.unpack_from("<8h", titles, k * 16)
+            if w:
+                self.assertIn(page, (141, 142, 143))
+                self.assertLessEqual(max(u + w, v + h), 256)
+                self.assertTrue(0 <= x - w / 2 and x + w / 2 <= 320 and 0 <= y - h / 2 and y + h / 2 <= 240)
 
     def test_sign_font_uses_only_empty_glyphs(self):
         cvf = Cvf(self.disc.read("RAHMEN/FC_24_16.CVF"))

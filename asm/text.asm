@@ -731,4 +731,34 @@ default_shop:
 .org 0x150508
     .incbin "names.bin", 44
 
+; ---- "Japan's best" sequence: brush titles (tools/gfx.py) and the counter, "000,000 bowls" instead of "00man0000 bowls"
+.org 0x19E3C8
+    .incbin "titles.bin"
+.org 0x16BC10                   ; three digits from the right at x 99, 87, 75, the comma, then three from x 57
+    slti    v1,v0,3
+.org 0x16BCB0
+    addiu   v0,v0,0x2BA8        ; place of the fourth digit
+.org 0x16BCC8
+    slti    v1,v0,3
+.org 0x16BCFC
+    li      a0,57
+.org 0x16BD64
+    lui     v0,69
+.org 0x171B58                   ; where the comma and "bowls" are in their picture, and the width of "bowls"
+    lui     a0,0x1F
+    li      v1,0x30
+    sb      v1,0x26FE(a0)
+    li      v1,0xF0
+    sb      v1,0x26FF(a0)
+    sb      v1,0x2723(a0)
+    li      v1,0x3C
+    sb      v1,0x2722(a0)
+    li      v1,31
+    sh      v1,0x271C(a0)
+    nop
+    nop
+.if org() != 0x171B88
+    .error "the counter pictures must keep their length"
+.endif
+
 .close

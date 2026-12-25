@@ -34,28 +34,47 @@ def read(folder=SCRIPT):
 
 
 def fill(text, glyphs, limit):
+    """Rows filled word by word."""
+    return rows_of(measured(text, glyphs), glyphs[" "][1], limit)
+
+
+def measured(text, glyphs):
+    """[[(word, width)]] for each paragraph."""
+    return [[(w, font.width(w, glyphs)) for w in para.split(" ")] for para in text.split("\n")]
+
+
+def rows_of(paragraphs, space, limit, widths=None):
+    """widths, if given, receives the width of each row."""
     out = []
-    for para in text.split("\n"):
-        line = ""
-        for word in para.split(" "):
-            longer = f"{line} {word}" if line else word
-            if line and font.width(longer, glyphs) > limit:
+    for para in paragraphs:
+        line, size = para[0]
+        for word, w in para[1:]:
+            if line and size + space + w > limit:
                 out.append(line)
-                line = word
+                if widths is not None:
+                    widths.append(size)
+                line, size = word, w
+            elif line:
+                line, size = f"{line} {word}", size + space + w
             else:
-                line = longer
+                line, size = word, w
         out.append(line)
+        if widths is not None:
+            widths.append(size)
     return out
 
 
 def wrap(text, glyphs, limit):
     """Rows no wider than limit: as few as possible, then as even as possible, so no word is left alone on a row."""
-    rows = fill(text, glyphs, limit)
-    for narrower in range(limit - 1, 0, -1):
-        closer = fill(text, glyphs, narrower)
-        if len(closer) > len(rows) or max(font.width(r, glyphs) for r in closer) > narrower:
+    words, space, sizes = measured(text, glyphs), glyphs[" "][1], []
+    rows = rows_of(words, space, limit, sizes)
+    narrower = min(limit, max(sizes)) - 1  # any limit down to the widest row gives the same rows
+    while narrower > 0:
+        sizes = []
+        closer = rows_of(words, space, narrower, sizes)
+        if len(closer) > len(rows) or max(sizes) > narrower:
             break
-        rows = closer
+        rows, narrower = closer, max(sizes) - 1
     return rows
 
 

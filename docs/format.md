@@ -47,7 +47,6 @@ each `EVT_DATA` entry is a container too.
   the text object. Balloons use 12 pixels per character and size themselves to the text.
 - `0x1577A4` finds a character in the glyph cache or loads it. The cache holds 16x16 cells and covers codes up to
   `98xx`. Glyphs come from the BIOS font (`0x178BF4`) unless the font object names its own data.
-- `FC_24_16.CVF` holds 24x24 4bpp glyphs, 288 bytes each. Their order and where they are used are still unknown.
 
 ## English text (this patch)
 
@@ -84,3 +83,24 @@ first event and 217 KB in the kitchen menu. The low point is the loading of the 
   ones there and keeps the cursor positions the two programs point at (`tools/entry.py`).
 - The kitchen's sign draws the name from `FC_24_16.CVF` (24x24, 4 bits, ten glyphs to an entry, in the order of the BIOS
   font) with natives 0xF0 and 0xF1. Row 85 is empty in the original and holds the letters cut to their width.
+
+## Pictures and sprites (KITCHEN.CVF)
+
+Pictures are TIM files that go to fixed places in VRAM. Sprites are described by pairs of tables:
+
+| Set | Pictures | Cells |
+|---|---|---|
+| kitchen, saves, staff roll, summit | 3 | 4 |
+| title | 15 | 16 |
+| town | 28 | 29 |
+
+- Picture, 8 bytes: u16 VRAM x (halfwords), u16 VRAM y, u8 width, u8 height, u8 origin x, u8 origin y.
+- Cell, 8 bytes: s16 x, s16 y, u16 picture, u16 attributes: 0x8000/0x4000 flips, 0x2000 half transparent, 0x0C00 blend,
+  0x0300 colour depth (4, 8, 16 bits, or the object's), low byte palette n at VRAM x = (n & 0xE0) << 1, y = 480 + (n & 31).
+- Sprite number: low 11 bits first cell, the rest the number of cells (0 = the number is a picture).
+
+Files with lettering, redrawn by tools/gfx.py: 2 common, 5 kitchen, 7 ingredients, 13 save and load, 14 night logo, 19 title,
+21 summit, 22 brush titles, 26 town map, 33 to 71 (odd) street signs, 165 end card.
+
+The brush titles are laid out by a table in the EXE at 0x19E3C8: 6 ranks of 6 pieces, then 6 ranks of 2; each piece is eight
+halfwords: u, v, width, height, centre x, centre y, texture page, 0. The last piece of a rank appears first.

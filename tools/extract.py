@@ -21,6 +21,9 @@ EXE_TEXT = {0x150508: 32, 0x19E094: 18}
 def find_image(arg=None):
     if arg:
         return Path(arg)
+    usual = ROOT / "Charumera (Japan)" / "Charumera (Japan).bin"
+    if usual.exists():
+        return usual
     found = [p for p in ROOT.glob("*/Charumera (Japan).bin") if p.parent.name != "build"]
     if not found:
         sys.exit("Put 'Charumera (Japan).bin' in a folder beside tools/, or pass its path.")
