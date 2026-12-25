@@ -73,14 +73,5 @@ def advances(glyphs):
     return bytes(w)
 
 
-def encode(text):
-    """Patch encoding of one string: ASCII as single bytes, everything else as two-byte codes."""
-    from formats import encode as sjis
-    out = bytearray()
-    for ch in text.replace("\n", "\r\n"):
-        out += code(ch).to_bytes(2, "big") if ch in EXTRA else sjis(ch)
-    return bytes(out)
-
-
 def width(line, glyphs):
     return sum(glyphs[c][1] if c in glyphs else 12 for c in line)

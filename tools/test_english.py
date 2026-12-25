@@ -9,8 +9,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 import font  # noqa: E402
+import pack  # noqa: E402
 import script  # noqa: E402
-from extract import find_image, rows  # noqa: E402
+from debug.scenes import scenes  # noqa: E402
+from extract import containers, find_image, rows  # noqa: E402
 from formats import EXE_HEADER, EXE_LOAD, Cvf, Disc  # noqa: E402
 
 # address ranges asm/text.asm may change
@@ -36,8 +38,14 @@ class English(unittest.TestCase):
         self.assertEqual((old[:a], old[b:]), (new[:a], new[b:]))
         self.assertFalse(any(any(px[font.HEIGHT]) for px, _ in self.glyphs.values()))
 
-    def test_encode(self):
-        self.assertEqual(font.encode("Hi\nラ—"), b"Hi\r\n\x83\x89" + font.code("—").to_bytes(2, "big"))
+    def test_pack(self):
+        self.assertEqual(pack.encode("Hi\nラ—"), b"Hi\r\n\x83\x89" + font.code("—").to_bytes(2, "big"))
+        texts = ["The old man set off to find the ramen man.\nThe man was there!", "What?@?Yes@?No — the end", "ラーメン the"] * 3
+        pieces = pack.choose(texts)
+        self.assertTrue(pieces and len(pieces) <= pack.COUNT and sum(map(len, pieces)) <= pack.ROOM)
+        for t in texts:
+            self.assertEqual(pack.decode(pack.encode(t, pieces), pieces), t)
+            self.assertLessEqual(len(pack.encode(t, pieces)), len(pack.encode(t)))
 
     def test_wrap(self):
         lines = script.wrap("one two three four five six seven eight nine ten eleven twelve\nend", self.glyphs, 100)
@@ -50,10 +58,20 @@ class English(unittest.TestCase):
             with self.assertRaises(ValueError):
                 script.balloon("X", text, self.glyphs)
 
-    def test_script_ids_exist(self):
-        known = {r["id"] for f in rows(self.disc).values() for r in f}
-        self.assertEqual(set(script.read()) - known, set())
-        script.changes(self.glyphs)
+    def test_script_builds(self):
+        jp = {r["id"]: r["jp"] for f in rows(self.disc).values() for r in f}
+        script.changes(self.glyphs, jp)
+        some = next(iter(script.read()))
+        for wrong in ({}, {**jp, some: "a@?b"}):
+            with self.assertRaises(ValueError):
+                script.changes(self.glyphs, wrong)
+
+    def test_scene_numbers_cover_every_event_program(self):
+        boxes = containers(self.disc)
+        every = {(f, k, p.name) for f, rps in boxes.items() if f != "MAIN" for k, p in enumerate(rps.programs)}
+        listed = scenes(boxes)
+        self.assertEqual((len(listed), len(set(listed))), (498, 498))
+        self.assertEqual(every - set(listed), {("EV16", 1, "sc190_01")})  # a cut scene: the game never names it
 
     def test_code_patch_stays_in_its_ranges(self):
         build.BUILD.mkdir(exist_ok=True)

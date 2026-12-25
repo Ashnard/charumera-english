@@ -4,7 +4,10 @@
 ; glyph is in the dialogue font and whose advance is in the width table below. Everything else draws as before.
 ; The new code sits inside the old balloon measuring routine, which it replaces.
 ;
-; tools/build.py runs this with armips from build/, which holds slps.in and widths.bin.
+; Bytes 0xA0..0xDF stand for the pieces of text in dict.bin (chosen by tools/font.py), which keeps the English inside
+; the game's fixed script buffers.
+;
+; tools/build.py runs this with armips from build/, which holds slps.in, widths.bin and dict.bin.
 
 .psx
 .open "slps.in", "slps.out", 0x14F800
@@ -151,9 +154,38 @@ close_line:
     nop
 
 ; a0 = string (any alignment, not at its end) -> v0 = code, a0 = next character. Uses v1, t0.
+; A piece is read by pointing a0 into the dictionary. Its last letter has bit 7 set; after it the string goes on at
+; dict_return.
 next_code:
+    li      t0,pieces
+    subu    t0,a0,t0
+    sltiu   t0,t0,pieces_end-pieces
     lbu     v0,0(a0)
-    lbu     v1,1(a0)
+    beqz    t0,@@string
+    addiu   a0,a0,1
+@@piece:
+    andi    t0,v0,0x80
+    beqz    t0,@@ascii
+    andi    v0,v0,0x7F
+    lui     t0,hi(dict_return)
+    b       @@ascii
+    lw      a0,lo(dict_return)(t0)
+@@string:
+    addiu   t0,v0,-0xA0
+    sltiu   t0,t0,0x40
+    beqz    t0,@@single
+    lui     t0,hi(dict_return)
+    sw      a0,lo(dict_return)(t0)
+    lui     t0,hi(piece_offsets-0xA0)
+    addu    t0,t0,v0
+    lbu     v0,lo(piece_offsets-0xA0)(t0)
+    li      a0,pieces
+    addu    a0,a0,v0
+    lbu     v0,0(a0)
+    b       @@piece
+    addiu   a0,a0,1
+@@single:
+    lbu     v1,0(a0)
     sltiu   t0,v0,0x80
     beqz    t0,@@pair
     li      t0,0x0D
@@ -167,14 +199,14 @@ next_code:
     addiu   v0,v0,0x20          ; 0x20..0x7E -> second byte 0x40..0x9F, never 0x7F
     sltiu   t0,v0,0x7F
     bnez    t0,@@low
-    addiu   a0,a0,1
+    nop
     addiu   v0,v0,1
 @@low:
     sll     v0,v0,8
     jr      ra
     ori     v0,v0,0x85
 @@pair:
-    addiu   a0,a0,2
+    addiu   a0,a0,1
     sll     v1,v1,8
     jr      ra
     or      v0,v0,v1
@@ -260,6 +292,14 @@ print_one:
 
 widths:
     .incbin "widths.bin"
+piece_offsets:                  ; 64 bytes, for 0xA0..0xDF
+    .incbin "dict.bin", 0, 64
+pieces:
+    .incbin "dict.bin", 64
+pieces_end:
+    .align 4
+dict_return:
+    .word   0
 .if org() > 0x169D80
     .error "the new text code does not fit in the old measuring routine"
 .endif

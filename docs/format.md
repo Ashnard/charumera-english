@@ -22,7 +22,8 @@ each `EVT_DATA` entry is a container too.
 |---|---|
 | 1 | program name, ASCII |
 | 2 | bytecode |
-| 3, 4, 5, 6 | link tables (names of other programs); unchanged by this project |
+| 3, 4, 5 | exported names, variables, imported names |
+| 6 | constants |
 | 8 | relocation list: u16 halfword offsets of every pointer, zero padded |
 | 9 | data |
 | 10 | string pool, ends at word 6 |
@@ -55,8 +56,18 @@ each `EVT_DATA` entry is a container too.
 - Four text objects share the drawing code: 0 item information and save windows, 1 sign and ramen labels and town
   information, 2 balloons and staff roll, 3 name entry and save list. Their glyph limits are four halfwords at 0x1BCCA0
   (originally 96, 96, 128, 160).
+- Bytes A0-DF stand for frequent pieces of text, chosen from the script by `tools/pack.py`. Load buffers can't grow:
+  the town leaves only 12,944 bytes of heap free (10,128 with this patch's larger glyph arrays).
 - A balloon holds 228 pixels by 6 rows. Choices are indented, which costs 24 pixels.
+
+## Scenes
+- Scripts run on a stack machine: `0x15A2D0` is its loop, opcode `E4nn` calls EXE routine nn from the table at 0x1968E4.
+- Scenes are numbered 0-497 through the event files, though not always in program order. `eventexec` holds the end of
+  each file's numbers and every scene's name, loads the file into a 28-sector buffer and runs scenes until one ends
+  the chain. `sc190_01` in EV16 has no number: it was cut from the game.
+- `event_prog` is a table of entries: 14 scene, area, time; 15 critic; 4 stall; 1, 10, 2 and others for places. 340
+  condition records of 32 bytes at EXE 0x19ED9C choose the entry from day, time, money, flags and position.
 
 ## Memory
 The game's heap runs from 0x10000 to 0x150000 with 16-byte block headers. The largest free block was 305 KB in the
-first event and 217 KB in the kitchen menu; other modes are not measured yet.
+first event and 217 KB in the kitchen menu. The low point is the loading of the town, with 12,944 bytes.

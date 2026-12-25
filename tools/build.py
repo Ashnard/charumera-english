@@ -14,8 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import font  # noqa: E402
+import pack  # noqa: E402
 import script  # noqa: E402
-from extract import ROOT, SHA1, check_image, containers, find_image, japanese  # noqa: E402
+from extract import ROOT, SHA1, check_image, containers, find_image, japanese, rows  # noqa: E402
 from formats import DATA_LEN, Cvf, Disc  # noqa: E402
 
 BUILD = ROOT / "build"
@@ -61,12 +62,13 @@ def script_files(disc, changes):
     return out
 
 
-def patch_exe(exe, glyphs):
+def patch_exe(exe, glyphs, pieces=()):
     """The game's executable with the English text code from asm/text.asm."""
     armips = ROOT / "tools" / "armips" / "armips.exe"
     armips = str(armips) if armips.exists() else shutil.which("armips") or sys.exit("armips 0.11 not found in tools/armips/")
     (BUILD / "slps.in").write_bytes(exe)
     (BUILD / "widths.bin").write_bytes(font.advances(glyphs))
+    (BUILD / "dict.bin").write_bytes(pack.table(pieces))
     (BUILD / "slps.out").unlink(missing_ok=True)
     run(armips, "-root", str(BUILD), "-erroronwarning", str(ROOT / "asm" / "text.asm"))
     return (BUILD / "slps.out").read_bytes()
@@ -75,9 +77,10 @@ def patch_exe(exe, glyphs):
 def english_files(disc):
     glyphs = font.load()
     kitchen = Cvf(disc.read("RAHMEN/KITCHEN.CVF"))
-    out = script_files(disc, script.changes(glyphs))
+    changes, pieces = script.changes(glyphs, {r["id"]: r["jp"] for f in rows(disc).values() for r in f})
+    out = script_files(disc, changes)
     out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)})
-    out["RAHMEN/SLPS_024.15"] = patch_exe(disc.read("RAHMEN/SLPS_024.15"), glyphs)
+    out["RAHMEN/SLPS_024.15"] = patch_exe(disc.read("RAHMEN/SLPS_024.15"), glyphs, pieces)
     return out
 
 

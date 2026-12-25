@@ -21,5 +21,9 @@ sha1 `dd9dc5cb453ae5f4336e9fcc7977feed55dae552`.
 | `python -X utf8 tools/build.py --identity` | rebuilds the disc and compares it with the original |
 | `python -X utf8 tools/build.py --marker` | builds a test disc with numbered event lines |
 | `python -X utf8 tools/build.py --english` | builds the disc with the English lines from `script/` |
+| `python -X utf8 tools/debug/scenes.py` | lists the scene numbers for testing |
+
+`tools/debug/scene.lua` makes New Game open any of the 498 scenes or a critic's visit in PCSX-Redux, without changing the
+disc; `tools/debug/limits.lua` logs how close a run comes to the game's memory limits.
 
 Disc formats are described in [docs/format.md](docs/format.md).

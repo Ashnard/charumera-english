@@ -6,6 +6,7 @@ are added here from the real glyph widths. "@?" starts a choice. Lines starting 
 from pathlib import Path
 
 import font
+import pack
 
 SCRIPT = Path(__file__).resolve().parent.parent / "script"
 BOX, ROWS, CHOICE = 228, 6, 228 - 24  # balloon width and rows in the game; width left for a choice
@@ -54,11 +55,16 @@ def balloon(key, text, glyphs):
     return "@?".join("\n".join(p) for p in parts)
 
 
-def changes(glyphs, folder=SCRIPT):
-    """{container: {program: {offset: bytes}}} for tools/build.py."""
-    out = {}
-    for key, text in read(folder).items():
+def changes(glyphs, japanese, folder=SCRIPT):
+    """({container: {program: {offset: bytes}}}, dictionary) for tools/build.py. japanese is {id: original text}."""
+    lines = {key: balloon(key, text, glyphs) for key, text in read(folder).items()}
+    for key, text in lines.items():
+        if key not in japanese:
+            raise ValueError(f"{key}: no such string in the game")
+        if text.count("@?") != japanese[key].count("@?"):  # an unexpected choice makes the scene lose its next line
+            raise ValueError(f"{key}: the Japanese has {japanese[key].count('@?')} choices")
+    pieces, out = pack.choose(lines.values()), {}
+    for key, text in lines.items():
         name, prog, off = key.split(".")
-        data = font.encode(balloon(key, text, glyphs))
-        out.setdefault(name, {}).setdefault(int(prog), {})[int(off, 16)] = data
-    return out
+        out.setdefault(name, {}).setdefault(int(prog), {})[int(off, 16)] = pack.encode(text, pieces)
+    return out, pieces
