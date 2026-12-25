@@ -1,0 +1,14 @@
+# disc images and anything extracted from them
+*.bin
+*.cue
+*.iso
+*.xdelta
+/Charumera (Japan)/
+/build/
+/work/
+# downloaded tools
+/tools/pcsx/
+/tools/mkpsxiso/
+/tools/armips/
+/tools/bios/
+__pycache__/

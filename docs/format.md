@@ -1,0 +1,50 @@
+# Charumera (SLPS-02415) formats
+
+Offsets are from the original disc. "Verified" means a test in `tools/test_formats.py` or a rebuilt disc running in an
+emulator confirms it.
+
+## Disc (verified)
+One MODE2/2352 track, sha1 `dd9dc5cb453ae5f4336e9fcc7977feed55dae552`. dumpsxiso + mkpsxiso 2.30 rebuild it byte for
+byte. Files are opened by name, so they may move.
+
+## CVF archives (verified)
+Table of u32 LE entries, `start_sector << 8 | sector_count`, then uncompressed data on 2048-byte sectors. Holds the
+28 event scripts (`EVT_DATA`), images as TIM files, fonts and sound.
+
+## RPS script container (verified)
+`52 50 1A 04`, u32 program count, one u32 (meaning unknown), then u32 program offsets in halfwords. `RMN_OBJE.RPS` has 85 programs;
+each `EVT_DATA` entry is a container too.
+
+## PL program (verified)
+`50 4C 1A 04`, then u32 halfword offsets from the program start:
+
+| word | points to |
+|---|---|
+| 1 | program name, ASCII |
+| 2 | bytecode |
+| 3, 4, 5, 6 | link tables (names of other programs); unchanged by this project |
+| 8 | relocation list: u16 halfword offsets of every pointer, zero padded |
+| 9 | data |
+| 10 | string pool, ends at word 6 |
+
+- Pointers are u32 halfword offsets. The loader turns them into absolute addresses, so a string may sit anywhere in
+  the program at an even offset. Longer text goes after the program's last byte.
+- Strings are Shift-JIS, NUL terminated, with `0D 0A` line breaks. `40 3F` (`@?`) separates parts of 20 strings in the
+  critics' programs. The drawing code reads two bytes at a time, so breaks and separators must start at even offsets.
+- Codes `8397` and `84CD`-`84D3` are characters the developers added; see `CUSTOM` in `tools/formats.py`.
+- Load buffers are fixed: 0x50000 bytes for `RMN_OBJE.RPS`, 0xE000 for an event file. Event 25 is nearly full.
+
+## Text in the EXE (loaded at 0x150000)
+- 53 item records from 0x196EA4, 0x108 bytes each: 16-byte name, two NULs, 60-byte description in rows of 10 cells.
+- 0x150508 memory card title, 0x19E094 default shop title, 0x150040 characters that may not start a line (not text).
+
+## Text drawing (from disassembly)
+- `0x158248` draws a string, one u16 at a time. `0x1580A0` places one character and adds the fixed advance at +0x10 of
+  the text object. Balloons use 12 pixels per character and size themselves to the text.
+- `0x1577A4` finds a character in the glyph cache or loads it. The cache holds 16x16 cells and covers codes up to
+  `98xx`. Glyphs come from the BIOS font (`0x178BF4`) unless the font object names its own data.
+- `FC_24_16.CVF` holds 24x24 4bpp glyphs, 288 bytes each. Their order and where they are used are still unknown.
+
+## Memory
+The game's heap runs from 0x10000 to 0x150000 with 16-byte block headers. The largest free block was 305 KB in the
+first event and 217 KB in the kitchen menu; other modes are not measured yet.
