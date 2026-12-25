@@ -28,3 +28,10 @@
 - 満腹寺 Manpuku Temple. 精進料理 temple food, 精進ラーメン temple ramen. なると城のまいぞう金 the buried treasure of Naruto Castle.
 - 花子 Hanako = ちぬちぬ Chinu-Chinu: little tanuki, w for r, "Fank you", "Mister". タヌキ親父 "sly old tanuki". Her mother is polite.
 - 海野太助's son: "Dad". Unsai calls the old man "good sir"; the antique dealer says "my good man".
+- ピエール佐藤 Pierre Sato: half-French cook of ラ・セーヌ La Seine, "ze / zis", drops h, "monsieur". 横取不動産 Yokotori Real Estate (Kinzo). ナルト東町 East Naruto.
+- 平田源三 Hirata Genzo: 辛さ判定マシーン the Spice-O-Meter, ラーメンマシン the Ramen Machine, Ultra Super Spicy Ramen. Tarezo laughs "Tee-hee-hee-hee".
+- Soup. Fat: None, Glossy, Shiny, Gleaming, Greasy. Body: Watery, Light, Medium, Rich, Thick. あっさり light, ギトあさ light but greasy, トロあさ thick but light, まいるど mild, ギトギト greasy, ドロドロ thick, こってり rich.
+- 甘い as the opposite of 辛い: "mild" (passers-by) or "not spicy enough" (regulars). 甘い food: "sweet". チャーシュー roast pork, ネギ leek.
+- Places: Do-Re-Mi Estates, the fish market, the back streets, the factory district, Lookout Hill, Naruto Hot Springs, Girls' School Street, the riverside, the brick warehouses, School Street, Manpuku Temple, the Friendly Zoo, Yonaki Town, "under the tracks".
+- Stall customers keep one habit each: "Osu!", "y'know", "oh yes", "yep", "baby!", "matey", "darling" (ザマス), "sir" (ですぞ), "Hic!".
+- Credits: name order kept; readings of rare names (Inde, Tsunooka, Munakata, Sukegawa and others) are guesses.
