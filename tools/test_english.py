@@ -148,6 +148,18 @@ class English(unittest.TestCase):
                 if a.mode == 1:
                     self.assertLessEqual(set(b.px), set(a.px))
 
+    def test_shop_signs_change_only_their_places(self):
+        cvf = Cvf(self.disc.read("RAHMEN/EV_BG.CVF"))
+        for i, data in gfx.build_scenes(cvf, self.glyphs).items():
+            a, b = gfx.Picture(cvf[i]), gfx.Picture(data)
+            self.assertEqual((len(data), data[:a.at]), (len(cvf[i]), cvf[i][:a.at]))
+            self.assertLessEqual(set(b.px), set(a.px))
+            places = [box for sign in gfx.SHOPS[i] for box in (sign[0], sign[3]) if box]
+            for k, (old, new) in enumerate(zip(a.px, b.px)):
+                if old != new:
+                    y, x = divmod(k, a.w)
+                    self.assertTrue(any(l <= x < l + w and t <= y < t + h for l, t, w, h in places), (i, x, y))
+
     def test_brush_titles_lie_in_their_pages(self):
         titles = gfx.build(Cvf(self.disc.read("RAHMEN/KITCHEN.CVF")), self.glyphs)[1]
         for k in range(48):

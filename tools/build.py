@@ -94,6 +94,8 @@ def english_files(disc):
     out["RAHMEN/FC_24_16.CVF"] = signs.build(blocks)
     pictures, titles = gfx.build(kitchen, glyphs)
     out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)} | pictures)
+    scenes = Cvf(disc.read("RAHMEN/EV_BG.CVF"))
+    out["RAHMEN/EV_BG.CVF"] = scenes.build(gfx.build_scenes(scenes, glyphs))
     out["RAHMEN/SLPS_024.15"] = patch_exe(put_items(disc.read("RAHMEN/SLPS_024.15"), changes.get("ITEM", {})), glyphs, pieces, widths,
                                           titles)
     return out

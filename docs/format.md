@@ -100,7 +100,11 @@ Pictures are TIM files that go to fixed places in VRAM. Sprites are described by
 - Sprite number: low 11 bits first cell, the rest the number of cells (0 = the number is a picture).
 
 Files with lettering, redrawn by tools/gfx.py: 2 common, 5 kitchen, 7 ingredients, 13 save and load, 14 night logo, 19 title,
-21 summit, 22 brush titles, 26 town map, 33 to 71 (odd) street signs, 165 end card.
+21 summit, 22 brush titles, 26 town map, 33 to 71 (odd) area name plaques, 165 end card.
 
 The brush titles are laid out by a table in the EXE at 0x19E3C8: 6 ranks of 6 pieces, then 6 ranks of 2; each piece is eight
 halfwords: u, v, width, height, centre x, centre y, texture page, 0. The last piece of a rank appears first.
+
+EV_BG.CVF: entries 0 to 59 are street foregrounds, 60 to 87 full-screen pictures for scenes (320x240, 8 bits, own palette).
+tools/gfx.py letters the shop signs in 61, 66, 68, 71, 72, 74, 76 and 82, and the title cards 73, 84, 86 and 87.
+Small painted signs in the street scenery (TOWN_DAT.CVF) stay Japanese.

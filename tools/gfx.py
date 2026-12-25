@@ -565,6 +565,72 @@ def plaques(pic, pal, glyphs):
         paint(pic, box, outlined(centred(brush.draw(word, (31, 13), bold=1.15, dry=False), (40, 13))), pal, used)
 
 
+# ---- shop signs in the full-screen pictures of EV_BG.CVF
+
+# picture: ((box to clean, light or dark lettering, English, box to letter, brush or pixel, colour, strength), ...)
+SHOPS = {
+    61: (((0, 24, 13, 69), "light", "", None, "", None, 0),
+         ((28, 38, 200, 52), "light", "Raimeiken", (22, 34, 204, 58), "brush", (232, 208, 184), 0.92)),
+    66: (((74, 68, 116, 20), "dark", "Bonito, Kelp, Clams", (72, 69, 120, 18), "pixel", (72, 44, 36), 1),),
+    68: (((143, 76, 88, 22), "dark", "Inoue Diner", (143, 77, 88, 20), "pixel", (56, 28, 20), 1),),
+    71: (((132, 93, 76, 13), "light", "Yamada Tofu", (128, 92, 90, 14), "pixel", (168, 104, 76), 1),
+         ((293, 83, 27, 12), "dark", "Noodles", (292, 82, 43, 14), "pixel", (48, 28, 24), 1)),
+    72: (((0, 93, 24, 13), "light", "Yamada Tofu", (-56, 92, 90, 14), "pixel", (168, 104, 76), 1),
+         ((109, 83, 41, 12), "dark", "Noodles", (108, 82, 43, 14), "pixel", (48, 28, 24), 1),
+         ((227, 92, 47, 13), "dark", "Tampopo", (226, 91, 49, 14), "pixel", (40, 24, 20), 1)),
+    73: (((60, 148, 250, 32), "dark", "Mystery Shack", (70, 150, 180, 24), "pixel", BLACK, 1),),
+    74: (((42, 19, 240, 58), "light", "Broiled Eel", (44, 20, 234, 56), "brush", (150, 138, 138), 0.92),),
+    76: (((0, 27, 234, 49), "dark", "Chinese Soba", (4, 26, 230, 50), "brush", (108, 56, 24), 0.92),),
+    82: (((100, 0, 134, 20), "red", "Tobacco", (104, 1, 126, 26), "brush", (184, 8, 0), 1),),
+}
+SHOPS |= {i: (((60, 148, 250, 32), "dark", "Burattei Grill", (70, 150, 180, 24), "pixel", BLACK, 1),) for i in (84, 86, 87)}
+
+
+def shop(pic, pal, glyphs, signs):
+    every = set(pic.px) & set(pal)
+    for box, kind, text, spot, style, colour, strength in signs:
+        x, y, w, h = box
+        grey = Image.new("L", (w, h))
+        grey.putdata([sum(pal.get(v, BLACK)) // 3 for v in pic.area(box)])
+        if kind == "red":
+            bad = [pal.get(v, BLACK)[0] > 1.6 * max(pal.get(v, BLACK)[1:]) for v in pic.area(box)]
+        else:
+            near = []  # what the cloth looks like around each pixel: the median of its neighbourhood
+            rows = [list(grey.crop((0, j, w, j + 1)).getdata()) for j in range(h)]
+            for j in range(h):
+                for i in range(w):
+                    around = sorted(rows[b][a] for b in range(max(0, j - 14), min(h, j + 15), 3)
+                                    for a in range(max(0, i - 14), min(w, i + 15), 3))
+                    near.append(around[len(around) // 2])
+            sign = 1 if kind == "light" else -1
+            bad = [(v - n) * sign > max(7, n * 0.10) for v, n in zip(grey.getdata(), near)]
+        holes = Image.new("L", (w, h))
+        holes.putdata([255 if b else 0 for b in bad])
+        holes = grow(holes)
+        mend(pic, box, lambda a, b: holes.getpixel((a - x, b - y)), pal)
+        if not text:
+            continue
+        sx, sy, sw, sh = spot
+        if style == "brush":
+            tall = min(sh - 4, round((sw - 6) / brush.width(text) * 116))
+            mask = brush.draw(text, (sw, tall), bold=1.05, dry=False)
+        else:
+            mask = pixel_text(text, glyphs, gap=2 if pixel_text(text, glyphs).width <= sw - 2 else 1)
+        mask = centred(mask, (sw, sh)).point(lambda v: round(v * strength))
+        cut = max(0, -sx), 0, min(sw, pic.w - sx), sh  # some signs run off the picture
+        paint(pic, (max(0, sx), sy, cut[2] - cut[0], sh), [(mask.crop(cut), colour)], pal, every)
+
+
+def build_scenes(cvf, glyphs):
+    """{entry of EV_BG.CVF: bytes}"""
+    out = {}
+    for i, signs in SHOPS.items():
+        p = Picture(cvf[i])
+        shop(p, clut(cvf[i]), glyphs, signs)
+        out[i] = p.bytes()
+    return out
+
+
 def patch(rps):
     """The kitchen's bowl counter: x of six digits, the comma and "bowls"."""
     old, new = (11, 23, 47, 59, 71, 83, 35, 95), (11, 23, 35, 51, 63, 75, 47, 90)
@@ -586,6 +652,11 @@ def build(kitchen_cvf, glyphs):
     squares(p, palette(c[8], 0, 256), glyphs, {
         (480, 0): "Tare", (512, 0): "Secret", (544, 0): "Bowl", (576, 0): "Noodle",
         (32, 64): "1", (64, 64): "2", (96, 64): "3", (544, 96): "4", (576, 96): "5", (608, 96): "6"})
+    red, paper = (184, 24, 24), common(p.area((8, 2, 16, 3)))
+    used = set(p.area((0, 0, 31, 31)))
+    p.fill((1, 7, 29, 17), paper)
+    for y, word in ((6, "Charu"), (15, "mera")):
+        paint(p, (1, y, 29, 11), [(centred(pixel_text(word, glyphs, gap=1), (29, 11)), red)], palette(c[8], 0, 256), used)
     out[FOODS] = p.bytes()
     p = Picture(c[COMMON])
     common_pieces(p, glyphs)
