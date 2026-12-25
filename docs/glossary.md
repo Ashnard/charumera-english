@@ -1,0 +1,17 @@
+# Names and voices
+- おじさん / おっさん: narrator "the old man"; Jin, Ryukichi "old man"; children, Megumi "Mister"; Ippei "Master" (師匠).
+- なると町 Naruto Town, ナルト駅 Naruto Station (east/west exit), アカツキ村 Akatsuki Village, メンマ町 Menma Town.
+- 神風迅 Kamikaze Jin: gruff taxi driver, soft heart. 一平 Ippei: apprentice, stutters when excited, "Master", "sir".
+- 天野恵 Amano Megumi: lively young reporter for なると通信 the Naruto News. 梅代 Granny Umeyo: fortune-teller, grand old speech.
+- 骨董屋 the antique dealer: slow, wise, teasing; laughs "Ho ho ho". ウンチクタレゾウ Unchiku Tarezo: pompous know-it-all.
+- 竜吉 Ryukichi: rival stall man, cool drifter. 梅香 Baika: loud Osaka merchant, folksy slang ("ya", "gotta").
+- 雷鳴軒 Raimeiken: boastful owner of a ramen chain (branch in the department store), dramatic, "Aiya!".
+- 極楽飯店 Gokuraku Hanten: proud, sharp. Raimeiken and Gokuraku speak fluent English, no pidgin.
+- 本官 the officer: "This officer...", formal. 女将 the landlady (旅館たまや the Tamaya Inn): polite, refined.
+- 伝説のチャルメラ the Legendary Charumera (the horn ramen stalls blow). 日本一のラーメン the best ramen in Japan.
+- タレ tare, メン noodles, ダシ stock, 具 topping, 屋台 stall. Ingredients exactly as in script/ITEMS.tsv.
+- マダム・イヤーン Madame Iyaan: owner of Gokuraku Hanten. Her ultimate ramen: 中華三昧 Chuka Zanmai. She calls the old man "sir".
+- 白泉ウララ Shiraizumi Urara: breezy schoolgirl, なると女子高 Naruto Girls' High, 女子校通り Girls' School Street. 球太 Kyuta: boy.
+- 宮本美也子 Miyamoto Miyako is the landlady. 海野太助 Umino Tasuke: fisherman. なつみ Natsumi, "Nacchan": officer's niece.
+- チャルメラおじさん the Charumera Man. 伝説の七つ道具 the Legendary Seven Tools. なると町ラーメンチャンピオン決定戦 Naruto Town Ramen Championship.
+- "You got an ingredient: X." Ingredient names in script/ITEMS.tsv. Fortune chant: "The signs may be right, the signs may be wrong... KAAAH!"
