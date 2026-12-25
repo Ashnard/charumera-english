@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entry  # noqa: E402
 import font  # noqa: E402
 import gfx  # noqa: E402
+import movie  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
 import streets  # noqa: E402
@@ -23,6 +24,7 @@ from extract import ROOT, SHA1, check_image, containers, find_image, japanese, r
 from formats import DATA_LEN, Cvf, Disc, put_items  # noqa: E402
 
 BUILD = ROOT / "build"
+OPENING = "RAHMEN/OP15S37P.STR"
 MAIN_LIMIT, EVENT_LIMIT = 0x50000, 0xE000  # the game's fixed load buffers
 
 
@@ -138,6 +140,9 @@ def main():
         files = script_files(disc, markers(disc) if a.mode == "marker" else {})
     for path, data in files.items():
         (BUILD / "tree" / path).write_bytes(data)
+    if a.mode == "english":
+        opening = BUILD / "tree" / OPENING
+        opening.write_bytes(movie.title(opening.read_bytes(), gfx.logo_mask))
     run(tool("mkpsxiso"), "-y", "-o", f"{a.mode}.bin", "-c", f"{a.mode}.cue", "layout.xml")
     if a.mode == "identity":
         check_image(BUILD / "identity.bin")

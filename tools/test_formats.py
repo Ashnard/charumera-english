@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import movie  # noqa: E402
 from extract import containers, find_image, japanese, rows  # noqa: E402
 from formats import Cvf, Disc, Rps, decode, encode, items  # noqa: E402
 
@@ -68,6 +69,21 @@ class Formats(unittest.TestCase):
         t = items(exe)
         self.assertEqual(t[0][1].decode("cp932").strip("\u3000"), "普通のドンブリ")
         self.assertEqual(len(t), 159)
+
+    def test_movie_frames_pack_back_exactly(self):
+        # dumpsxiso's sectors: without the 16 bytes of sync and header
+        lba, size = DISC.files["RAHMEN/OP15S37P.STR"]
+        DISC.f.seek(lba * 2352)
+        raw = DISC.f.read(13600 * 2352)
+        opening = b"".join(raw[i + 16:i + 2352] for i in range(0, len(raw), 2352))
+        where = movie.frames(opening)
+        self.assertEqual(len(where), 1360)
+        for n in range(1, 1361, 40):
+            data = movie.get(opening, where[n])
+            scale, blocks, tail = movie.unpack(data)
+            self.assertEqual(movie.pack(scale, blocks, tail), data, n)
+            again = movie.change(data, movie.picture(scale, blocks), [(5, 5), (0, 14)], len(data))
+            self.assertEqual(movie.unpack(again)[:2], (scale, blocks), n)
 
     def test_ids_are_unique(self):
         ids = [x["id"] for r in rows(DISC).values() for x in r]

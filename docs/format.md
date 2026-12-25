@@ -120,3 +120,8 @@ The pictures share pieces, but some boards are drawn a few pixels away in the la
 tools/streets.py letters the signs. A new texel takes the number that is right in all palettes of its picture. Left in
 Japanese: the small print of wall posters, a torn danger notice (streets 18, 20), and the festival stalls and lanterns of
 street 2, which no layout shows.
+
+## The opening movie (OP15S37P.STR)
+
+1,360 pictures of 320x240 in bitstream version 3, 8 or 9 sectors each, with XA sound between them. Frames 1231 to 1355 show the
+title; `tools/movie.py` encodes only the 16x16 blocks under it again. `ENDING.XA` holds one blank picture and the ending's music.
