@@ -3,6 +3,7 @@
 --   CRITIC=n  critic visit 0-4
 --   KITCHEN=1 start in the kitchen instead of the first night in town
 --   STALL=1   open the stall for customers (the street behind it is not loaded, so that part is noise)
+--   CREDITS=1 start with the staff roll
 -- The town script starts scenes from entries in event_prog: {14, scene, area, time} or {15, critic}. Every type 14
 -- entry is redirected, so the scene comes back if the run goes on long enough to reach another event.
 local mem = require("ffi").cast("uint32_t*", PCSX.getMemPtr())
@@ -30,6 +31,13 @@ L.on_frame(function(n)
   if KITCHEN then
     local test = program(CHARUMERAMAIN) + 0x284  -- "if this is a new game": never true now
     if at(test) == 0x84001C01 then put(test, 0x84001C09) L.log("kitchen first") else L.log("KITCHEN: wrong code") end
+    return
+  end
+  if CREDITS then
+    local new_game, next_part = program(CHARUMERAMAIN) + 0x284, program(CHARUMERAMAIN) + 0x2A0
+    if at(new_game) == 0x84001C01 and at(next_part) == 0x05FFE40B then
+      put(new_game, 0x84001C09) put(next_part, 0x0402E40B) L.log("credits first")  -- part 2 is the staff roll
+    else L.log("CREDITS: wrong code") end
     return
   end
   local t = at(p + 36)

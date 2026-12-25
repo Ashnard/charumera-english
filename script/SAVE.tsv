@@ -1,0 +1,24 @@
+# id	English
+MAIN.34.06dc	Checking the memory card. Do not insert or remove the memory card or controller.
+MAIN.34.073a	Charumera save data loaded.\n\nPress any button.
+MAIN.34.078e	The Charumera save data can't be read correctly.
+MAIN.34.07c2	There is no Charumera save data on the memory card.
+MAIN.34.07fe	There is no memory card.
+MAIN.34.081c	Stop loading?\n  [O: Yes / X: No]
+MAIN.34.084c	Choose the data to load.
+MAIN.35.0a4c	Checking the memory card. Do not insert or remove the memory card or controller.
+MAIN.35.0aa8	The Charumera save data can't be read correctly.
+MAIN.35.0adc	There is no memory card.
+MAIN.35.0afa	The Charumera save data is damaged.
+MAIN.35.0b2a	There is no Charumera save data on the memory card. Create it?\n  [O: Yes / X: No]
+MAIN.35.0b9e	Choose where to save.
+MAIN.35.0bbe	Stop saving?\n  [O: Yes / X: No]
+MAIN.35.0bee	Format the memory card?\n  [O: Yes / X: No]
+MAIN.35.0c30	The memory card is not formatted.
+MAIN.35.0c62	Saving Charumera data. Do not insert or remove the memory card or controller.
+MAIN.35.0ccc	The memory card could not be formatted.
+MAIN.35.0cfe	Not enough free blocks on the memory card. Charumera needs 2 free blocks to save.
+MAIN.35.0d72	The Charumera data could not be saved.
+MAIN.35.0da6	Formatting the memory card. Do not insert or remove the memory card or controller.
+MAIN.35.0e0e	Overwrite the Charumera save data?\n  [O: Yes / X: No]
+MAIN.35.0e60	Charumera data saved.\n\nPress any button.

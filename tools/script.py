@@ -13,6 +13,8 @@ BOX, ROWS, CHOICE = 228, 6, 228 - 24  # balloon width and rows in the game; widt
 NAME, BOARD, CHALK = 126, 118, 104  # kitchen blackboard: name row, description rows, third row
 TOPPINGS, TAGGED = 0x198A24, 96  # from this item on, a size tag is drawn at the right of the name row
 ON_BOARD = "ITEM.", "MAIN.21."  # program 21 is iteminformation
+SAVING, WINDOW = ("MAIN.34.", "MAIN.35."), 192  # loaddata and savedata: 192 pixels by 4 rows
+CREDITS, PAGE = "MAIN.76.", 252  # staffroll: rows are laid out by hand
 GLYPHS = 256  # entries in the balloon's glyph array (asm/text.asm)
 
 
@@ -80,11 +82,25 @@ def board(key, text, glyphs):
     return "\n".join(rows)
 
 
+def fixed(key, text, glyphs):
+    """A save window message or a page of credits. Rows that start with spaces keep them."""
+    limit, most = (PAGE, 14) if key.startswith(CREDITS) else (WINDOW, 4)
+    rows = [r for p in text.split("\n") for r in ([p] if key.startswith(CREDITS) or p.startswith(" ") else wrap(p, glyphs, limit))]
+    if len(rows) > most or max(font.width(r, glyphs) for r in rows) > limit or len(text.replace(" ", "")) > GLYPHS - 64 * (limit == WINDOW):
+        raise ValueError(f"{key}: does not fit: {rows}")
+    return "\n".join(rows)
+
+
+def fit(key, text, glyphs):
+    kind = board if key.startswith(ON_BOARD) else fixed if key.startswith(SAVING + (CREDITS,)) else balloon
+    return kind(key, text, glyphs)
+
+
 def changes(glyphs, japanese, folder=SCRIPT):
     """({container: {program: {offset: bytes}}}, dictionary) for tools/build.py. japanese is {id: original text}.
 
     Item text comes back as container "ITEM", {address: {"name" or "desc": bytes}}."""
-    lines = {key: (board if key.startswith(ON_BOARD) else balloon)(key, text, glyphs) for key, text in read(folder).items()}
+    lines = {key: fit(key, text, glyphs) for key, text in read(folder).items()}
     for key, text in lines.items():
         if key not in japanese:
             raise ValueError(f"{key}: no such string in the game")
