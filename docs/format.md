@@ -74,3 +74,13 @@ each `EVT_DATA` entry is a container too.
 ## Memory
 The game's heap runs from 0x10000 to 0x150000 with 16-byte block headers. The largest free block was 305 KB in the
 first event and 217 KB in the kitchen menu. The low point is the loading of the town, with 12,944 bytes.
+
+## Names typed by the player
+
+- The shop's name is 8 two-byte codes at 0x1E1268, each ramen's 12 at 0x1E1794 + 42 n (26 bytes of name, 16 of recipe).
+  `RMN_OBJE.RPS` programs 24 (ramen) and 38 (shop) are the entry screens, 25 their data: a table of letter sheets of
+  5 rows of 20 codes, the frames around cells and words, and the tables between word and column.
+- VM natives 0x9C and 0x9D read and write name codes. `asm/text.asm` turns the full-width letters of the sheet into narrow
+  ones there and keeps the cursor positions the two programs point at (`tools/entry.py`).
+- The kitchen's sign draws the name from `FC_24_16.CVF` (24x24, 4 bits, ten glyphs to an entry, in the order of the BIOS
+  font) with natives 0xF0 and 0xF1. Row 85 is empty in the original and holds the letters cut to their width.

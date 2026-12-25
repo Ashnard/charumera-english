@@ -8,6 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
+import entry  # noqa: E402
 import font  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
@@ -17,7 +18,10 @@ from formats import EXE_HEADER, EXE_LOAD, Cvf, Disc, items, put_items  # noqa: E
 
 # address ranges asm/text.asm may change
 CODE = [(0x158100, 0x158108), (0x158140, 0x158148), (0x1581CC, 0x1581E0), (0x15829C, 0x1582A8), (0x1582C4, 0x1582C8),
-        (0x16985C, 0x169D80), (0x16A004, 0x16A018), (0x16A10C, 0x16A110), (0x1BCCA0, 0x1BCCA8)]
+        (0x16985C, 0x169D80), (0x16A004, 0x16A018), (0x16A10C, 0x16A110), (0x1BCCA0, 0x1BCCA8),
+        # typed names, the bowl counter of the save list, the shop sign, the starting names
+        (0x16A174, 0x16A1F8), (0x16A1FC, 0x16A2D0), (0x1767F4, 0x176BB0), (0x177368, 0x17765C),
+        (0x15EDE0, 0x15EDE8), (0x150508, 0x150548), (0x19E094, 0x19E0AE)]
 
 
 class English(unittest.TestCase):
@@ -96,12 +100,45 @@ class English(unittest.TestCase):
     def test_code_patch_stays_in_its_ranges(self):
         build.BUILD.mkdir(exist_ok=True)
         old = self.disc.read("RAHMEN/SLPS_024.15")
-        new = build.patch_exe(old, self.glyphs)
+        new = build.patch_exe(old, self.glyphs, (), [8] * 95)
         self.assertEqual(len(old), len(new))
         for i in range(len(old)):
             if old[i] != new[i]:
                 a = i - EXE_HEADER + EXE_LOAD
                 self.assertTrue(any(s <= a < e for s, e in CODE), hex(a))
+
+    def test_entry_words(self):
+        for rows_, room in ((entry.RAMEN_WORDS, 12), (entry.SHOP_WORDS, 8)):
+            sheet, lengths = entry.words(rows_, self.glyphs)
+            self.assertEqual(len(lengths), 35)
+            self.assertLessEqual(max(lengths), room)
+            for line in sheet.split(b"\r\n"):
+                self.assertEqual(len(line), 2 * entry.COLUMNS * entry.SLOT)
+        with self.assertRaises(ValueError):
+            entry.words((("Mississippi",) * 6,), self.glyphs)
+
+    def test_entry_programs(self):
+        rps = containers(self.disc)["MAIN"]
+        old = {i: rps.programs[i] for i in (entry.NAMEENTRY, entry.DATA, entry.ENTERSHOPNAME)}
+        entry.patch(rps, self.glyphs)
+        for i, p in old.items():
+            new = rps.programs[i]
+            self.assertEqual(len(new.data), len(p.data))
+            gone = {entry.NAMEENTRY: 12, entry.DATA: 0, entry.ENTERSHOPNAME: 8}[i]
+            self.assertEqual(len(new.relocs), len(p.relocs) - gone)
+            self.assertLessEqual(set(new.relocs), set(p.relocs))
+        with self.assertRaises(ValueError):  # a second pass finds other bytes
+            entry.patch(rps, self.glyphs)
+
+    def test_sign_font_uses_only_empty_glyphs(self):
+        cvf = Cvf(self.disc.read("RAHMEN/FC_24_16.CVF"))
+        blocks, widths = entry.sign_font(cvf)
+        self.assertEqual((len(widths), {w % 4 for w in widths}), (95, {0}))
+        self.assertTrue(all(0 < w <= 24 for w in widths))
+        for i, new in blocks.items():
+            for k in range(10):
+                old = cvf[i][k * 288:][:288]
+                self.assertTrue(not any(old) or old == new[k * 288:][:288])
 
 
 if __name__ == "__main__":

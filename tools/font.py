@@ -9,6 +9,7 @@ CELL = 72
 HEIGHT = 11  # rows the game draws; the cell has 12
 INK, EDGE, GAP, SPACE = 15, 5, 2, 4
 EXTRA = "é—"  # after ASCII; written in strings as their two-byte codes
+FILLERS = 16  # codes 85A5 on are blanks of 0, 1, 2... pixels (FILLER in asm/text.asm)
 FONT = Path(__file__).resolve().parent.parent / "fonts" / "dialogue12.txt"
 
 
@@ -20,6 +21,10 @@ def low_byte(n):
 def code(ch):
     n = ord(ch) - 0x20 if " " <= ch <= "~" else 95 + EXTRA.index(ch)
     return 0x8500 | low_byte(n)
+
+
+def filler(pixels):
+    return 0x8500 | low_byte(100 + pixels)
 
 
 def cell_index(sjis):
@@ -70,6 +75,7 @@ def advances(glyphs):
     w = bytearray([12] * 188)
     for ch, (_, adv) in glyphs.items():
         w[cell_index(code(ch)) - cell_index(0x8540)] = adv
+    w[100:100 + FILLERS] = range(FILLERS)
     return bytes(w)
 
 
