@@ -83,6 +83,8 @@ first event and 217 KB in the kitchen menu. The low point is the loading of the 
   ones there and keeps the cursor positions the two programs point at (`tools/entry.py`).
 - The kitchen's sign draws the name from `FC_24_16.CVF` (24x24, 4 bits, ten glyphs to an entry, in the order of the BIOS
   font) with natives 0xF0 and 0xF1. Row 85 is empty in the original and holds the letters cut to their width.
+  `kanban` has a sprite for each name length, 1 to 8 pieces of 24 pixels (cells 334 to 369 of KITCHEN.CVF 4). The original
+  spreads the pieces of short names; tools/gfx.py puts them side by side, as English letters run across them.
 
 ## Pictures and sprites (KITCHEN.CVF)
 

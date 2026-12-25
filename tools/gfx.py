@@ -524,6 +524,11 @@ def tables(cvf, glyphs):
     picture(pictures, 478, 60, 109, 30, 10, (384, 0), 2)
     for n, x in ((690, 80), (691, 128)):
         picture(town, n, x, 208, 48, 24, (964, 256), 4)
+    n = 334  # the shop's name on the kitchen's sign: 1 to 8 pieces of 24 pixels, side by side as letters run across them
+    for count in range(1, 9):
+        for k in range(count):
+            move(n, 96 - 12 * count + 24 * k)
+            n += 1
     return {3: bytes(pictures), 4: bytes(cells), 28: bytes(town)}
 
 

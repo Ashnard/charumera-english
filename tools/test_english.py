@@ -148,6 +148,20 @@ class English(unittest.TestCase):
                 if a.mode == 1:
                     self.assertLessEqual(set(b.px), set(a.px))
 
+    def test_name_pieces_touch(self):
+        cvf = Cvf(self.disc.read("RAHMEN/KITCHEN.CVF"))
+        old, new = cvf[4], gfx.build(cvf, self.glyphs)[0][4]
+        kanban = next(p for p in containers(self.disc)["MAIN"].programs if p.name == "kanban")
+        for count, sprite in enumerate(struct.unpack_from("<8I", kanban.data, 0x1EC), 1):
+            first = sprite & 0x7FF
+            self.assertEqual(sprite >> 11, count)
+            pieces = [struct.unpack_from("<hhHH", new, (first + k) * 8) for k in range(count)]
+            self.assertEqual([p[2] for p in pieces], list(range(323, 323 + count)))
+            self.assertEqual([p[0] for p in pieces], [96 - 12 * count + 24 * k for k in range(count)])
+            for k in range(count):
+                at = (first + k) * 8
+                self.assertEqual(old[at + 2:at + 8], new[at + 2:at + 8])
+
     def test_shop_signs_change_only_their_places(self):
         cvf = Cvf(self.disc.read("RAHMEN/EV_BG.CVF"))
         for i, data in gfx.build_scenes(cvf, self.glyphs).items():
