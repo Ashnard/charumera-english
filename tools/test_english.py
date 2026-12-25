@@ -13,7 +13,7 @@ import pack  # noqa: E402
 import script  # noqa: E402
 from debug.scenes import scenes  # noqa: E402
 from extract import containers, find_image, rows  # noqa: E402
-from formats import EXE_HEADER, EXE_LOAD, Cvf, Disc  # noqa: E402
+from formats import EXE_HEADER, EXE_LOAD, Cvf, Disc, items, put_items  # noqa: E402
 
 # address ranges asm/text.asm may change
 CODE = [(0x158100, 0x158108), (0x158140, 0x158148), (0x1581CC, 0x1581E0), (0x15829C, 0x1582A8), (0x1582C4, 0x1582C8),
@@ -57,6 +57,26 @@ class English(unittest.TestCase):
         for text in ("\n".join("abcdefg"), "W" * 60, "Q@?a@?b@?c@?d"):
             with self.assertRaises(ValueError):
                 script.balloon("X", text, self.glyphs)
+
+    def test_wrap_leaves_no_word_alone(self):
+        text = "That's it! Jin should have the very first bowl."
+        self.assertEqual(len(script.fill(text, self.glyphs, script.BOX)), len(script.wrap(text, self.glyphs, script.BOX)))
+        self.assertGreater(len(script.wrap(text, self.glyphs, script.BOX)[-1].split()), 1)
+
+    def test_blackboard_limits(self):
+        for key, text in (("ITEM.196ea4.name", "W" * 20), ("ITEM.198a24.name", "Wood Ear Mushrooms"), ("ITEM.1.desc", "a\nb\nc\nd"), ("ITEM.1.desc", "a\nb\n" + "m" * 14)):
+            with self.assertRaises(ValueError):
+                script.board(key, text, self.glyphs)
+
+    def test_items_stay_in_their_fields(self):
+        exe = self.disc.read("RAHMEN/SLPS_024.15")
+        a = items(exe)[3][0]
+        new = put_items(exe, {a: {"name": b"n" * 17, "desc": b"d" * 61}})
+        p = a - EXE_LOAD + EXE_HEADER
+        self.assertEqual((new[:p], new[p:p + 80], new[p + 80:]), (exe[:p], b"n" * 17 + b"\0" + b"d" * 61 + b"\0", exe[p + 80:]))
+        for field, n in (("name", 18), ("desc", 62)):
+            with self.assertRaises(ValueError):
+                put_items(exe, {a: {field: b"x" * n}})
 
     def test_script_builds(self):
         jp = {r["id"]: r["jp"] for f in rows(self.disc).values() for r in f}

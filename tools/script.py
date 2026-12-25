@@ -10,6 +10,9 @@ import pack
 
 SCRIPT = Path(__file__).resolve().parent.parent / "script"
 BOX, ROWS, CHOICE = 228, 6, 228 - 24  # balloon width and rows in the game; width left for a choice
+NAME, BOARD, CHALK = 126, 118, 104  # kitchen blackboard: name row, description rows, third row
+TOPPINGS, TAGGED = 0x198A24, 96  # from this item on, a size tag is drawn at the right of the name row
+ON_BOARD = "ITEM.", "MAIN.21."  # program 21 is iteminformation
 GLYPHS = 256  # entries in the balloon's glyph array (asm/text.asm)
 
 
@@ -28,7 +31,7 @@ def read(folder=SCRIPT):
     return out
 
 
-def wrap(text, glyphs, limit):
+def fill(text, glyphs, limit):
     out = []
     for para in text.split("\n"):
         line = ""
@@ -43,6 +46,17 @@ def wrap(text, glyphs, limit):
     return out
 
 
+def wrap(text, glyphs, limit):
+    """Rows no wider than limit: as few as possible, then as even as possible, so no word is left alone on a row."""
+    rows = fill(text, glyphs, limit)
+    for narrower in range(limit - 1, 0, -1):
+        closer = fill(text, glyphs, narrower)
+        if len(closer) > len(rows) or max(font.width(r, glyphs) for r in closer) > narrower:
+            break
+        rows = closer
+    return rows
+
+
 def balloon(key, text, glyphs):
     """Wrapped text for one balloon; raises when the game's balloon can't hold it."""
     prompt, *choices = text.split("@?")
@@ -55,9 +69,22 @@ def balloon(key, text, glyphs):
     return "@?".join("\n".join(p) for p in parts)
 
 
+def board(key, text, glyphs):
+    """Wrapped text for the kitchen blackboard: a name on one row, or three rows, the last beside the drawn chalk."""
+    name = key.endswith(".name")
+    limit = BOARD if not name else TAGGED if int(key.split(".")[1], 16) >= TOPPINGS else NAME
+    rows = wrap(text, glyphs, limit)
+    wide = [font.width(r, glyphs) for r in rows]
+    if len(rows) > (1 if name else 3) or max(wide) > limit or wide[2:] and wide[2] > CHALK:
+        raise ValueError(f"{key}: does not fit the blackboard: {rows} {wide}")
+    return "\n".join(rows)
+
+
 def changes(glyphs, japanese, folder=SCRIPT):
-    """({container: {program: {offset: bytes}}}, dictionary) for tools/build.py. japanese is {id: original text}."""
-    lines = {key: balloon(key, text, glyphs) for key, text in read(folder).items()}
+    """({container: {program: {offset: bytes}}}, dictionary) for tools/build.py. japanese is {id: original text}.
+
+    Item text comes back as container "ITEM", {address: {"name" or "desc": bytes}}."""
+    lines = {key: (board if key.startswith(ON_BOARD) else balloon)(key, text, glyphs) for key, text in read(folder).items()}
     for key, text in lines.items():
         if key not in japanese:
             raise ValueError(f"{key}: no such string in the game")
@@ -65,6 +92,7 @@ def changes(glyphs, japanese, folder=SCRIPT):
             raise ValueError(f"{key}: the Japanese has {japanese[key].count('@?')} choices")
     pieces, out = pack.choose(lines.values()), {}
     for key, text in lines.items():
-        name, prog, off = key.split(".")
-        out.setdefault(name, {}).setdefault(int(prog), {})[int(off, 16)] = pack.encode(text, pieces)
+        name, a, b = key.split(".")
+        a, b = (int(a, 16), b) if name == "ITEM" else (int(a), int(b, 16))
+        out.setdefault(name, {}).setdefault(a, {})[b] = pack.encode(text, pieces)
     return out, pieces

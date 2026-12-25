@@ -187,7 +187,7 @@ class Rps:
         return bytes(out)
 
 
-ITEM_BASE, ITEM_SIZE, ITEM_NAME, ITEM_DESC = 0x196EA4, 0x108, 16, 60
+ITEM_BASE, ITEM_SIZE, ITEM_NAME, ITEM_DESC = 0x196EA4, 0x58, 16, 60
 EXE_LOAD, EXE_HEADER = 0x150000, 0x800
 
 
@@ -205,3 +205,16 @@ def items(exe):
             return out
         out.append((a, name, desc))
         a += ITEM_SIZE
+
+
+def put_items(exe, changes):
+    """The EXE with {address: {"name" or "desc": bytes}} written into the item table."""
+    out = bytearray(exe)
+    for a, fields in changes.items():
+        for field, text in fields.items():
+            at, size = (0, 18) if field == "name" else (18, 62)  # both end in two zero bytes in the original
+            if len(text) >= size:
+                raise ValueError(f"ITEM.{a:06x}.{field}: {len(text)} bytes, room for {size - 1}")
+            p = a - EXE_LOAD + EXE_HEADER + at
+            out[p:p + size] = text.ljust(size, b"\0")
+    return bytes(out)

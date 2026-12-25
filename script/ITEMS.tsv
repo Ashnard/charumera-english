@@ -1,0 +1,268 @@
+# Ingredients on the kitchen blackboard: ITEM.address.name and .desc. Names: one row. Descriptions: three short rows.
+# Unused "dummy data" records are left alone.
+ITEM.196ea4.name	Plain Bowl
+ITEM.196ea4.desc	Shaped like a mortar. The kind most shops use.
+ITEM.196efc.name	White Bowl
+ITEM.196efc.desc	A rounded bowl. Makes the serving look a little bigger.
+ITEM.196f54.name	Black Bowl
+ITEM.196f54.desc	Looks elegant, and sets off white or yellow soups.
+ITEM.196fac.name	Fancy Bowl
+ITEM.196fac.desc	Blue that flatters brown. Just right for colorful toppings.
+ITEM.1970b4.name	Thin Straight Noodles
+ITEM.1970b4.desc	They snap when you bite. Best in light soups.
+ITEM.19710c.name	Thin Wavy Noodles
+ITEM.19710c.desc	A clean bite. Hold soup best of all. For light soups.
+ITEM.197164.name	Medium-Thin Straight
+ITEM.197164.desc	Chewy, then a snap. They pick up plenty of soup.
+ITEM.1971bc.name	Medium-Thin Wavy
+ITEM.1971bc.desc	The standard noodle. In the right soup, it really shines.
+ITEM.197214.name	Medium-Thick Straight
+ITEM.197214.desc	A firm chew that goes well with rich, heavy soups.
+ITEM.19726c.name	Medium-Thick Flat
+ITEM.19726c.desc	Wonderfully firm, and just the right cling to the soup.
+ITEM.1972c4.name	Medium-Thick Egg
+ITEM.1972c4.desc	Yellow, nourishing. Good in fairly strong soups.
+ITEM.19731c.name	Thick Straight Noodles
+ITEM.19731c.desc	Good and chewy. For the very richest, thickest soups.
+ITEM.1974d4.name	Salt Tare
+ITEM.1974d4.desc	Mostly salt, with kelp, dried fish and soy for depth.
+ITEM.19752c.name	Red Miso Tare
+ITEM.19752c.desc	A bold miso taste. Saltier than the white miso tare.
+ITEM.197584.name	White Miso Tare
+ITEM.197584.desc	All the flavor of miso, less salt, and its own sweetness.
+ITEM.1975dc.name	Blended Miso Tare
+ITEM.1975dc.desc	Red and white miso in perfect balance. Quite sweet.
+ITEM.197634.name	Sesame Paste Tare
+ITEM.197634.desc	Zhimajiang: sesame paste, as used in tantan noodles.
+ITEM.19768c.name	Light Soy Tare
+ITEM.19768c.desc	Pale and mild, so the other flavors shine. For light soups.
+ITEM.1976e4.name	Dark Soy Tare
+ITEM.1976e4.desc	The usual soy tare for ramen. Nice aroma, nice savor.
+ITEM.19773c.name	Tamari Soy Tare
+ITEM.19773c.desc	Its soy sauce is pure soybean. Savory and strong.
+ITEM.197794.name	Thickened Tare
+ITEM.197794.desc	Thickened with potato starch and water.
+ITEM.1977ec.name	Secret Tare
+ITEM.1977ec.desc	The ultimate tare, and top secret! It goes with anything.
+ITEM.1978f4.name	Pepper
+ITEM.1978f4.desc	Gentle heat. Brings out the savor of soy sauce.
+ITEM.19794c.name	Umami Seasoning
+ITEM.19794c.desc	Common flavor enhancer. Ties the tastes together.
+ITEM.1979a4.name	Sesame Oil
+ITEM.1979a4.desc	Superb with meat, and with seafood toppings too.
+ITEM.1979fc.name	Fish Sauce
+ITEM.1979fc.desc	Soy sauce made from fish. Good with dried fish.
+ITEM.197a54.name	Chili Bean Paste
+ITEM.197a54.desc	Doubanjiang: spicy miso from Sichuan. The classic heat.
+ITEM.197aac.name	Five-Spice Powder
+ITEM.197aac.desc	Wuxiangfen. An everyday spice mix in China.
+ITEM.197b04.name	Chicken Oil
+ITEM.197b04.desc	Chicken fat fried with leek and ginger, then aged.
+ITEM.197b5c.name	Leek Oil
+ITEM.197b5c.desc	Lard flavored with leek and ginger.
+ITEM.197bb4.name	Turtle Extract
+ITEM.197bb4.desc	Fresh softshell turtle blood. Fills you with vigor!
+ITEM.197c0c.name	Grated Garlic
+ITEM.197c0c.desc	Good for the stomach, and hides the smell of other stock.
+ITEM.197dc4.name	Chicken Bones
+ITEM.197dc4.desc	Just the bones. Gives a light, refined stock.
+ITEM.197e1c.name	Whole Chicken
+ITEM.197e1c.desc	Meat and all, so you get the rich taste in a clear soup.
+ITEM.197e74.name	Chicken Heads & Feet
+ITEM.197e74.desc	Full of gelatin. Adds depth, but too much clouds the soup.
+ITEM.197ecc.name	Pork Leg Bones
+ITEM.197ecc.desc	Pig thigh bones. Rich flavor seeps from the marrow.
+ITEM.197f24.name	Milky Pork Leg Bones
+ITEM.197f24.desc	Boiled hard under a lid until the soup turns creamy.
+ITEM.197f7c.name	Pork Back Fat
+ITEM.197f7c.desc	Lots of fat. Gives the taste some real punch.
+ITEM.197fd4.name	Chinese Ham
+ITEM.197fd4.desc	Makes a refined stock, but it's not cheap.
+ITEM.19802c.name	Pig Heads & Feet
+ITEM.19802c.desc	Plenty of marrow for a thick stock, but it does smell.
+ITEM.198084.name	Beef Bones
+ITEM.198084.desc	A strong taste, yet a fragrant and elegant stock.
+ITEM.1980dc.name	Lean Beef
+ITEM.1980dc.desc	A stock like a Western consommé. Light and elegant.
+ITEM.198134.name	Beef Tendon
+ITEM.198134.desc	Full of gelatin. Gives a dense, heavy stock.
+ITEM.19818c.name	Fresh Milk (L)
+ITEM.19818c.desc	Farm-fresh Harvest Moon milk. Good on its own, too.
+ITEM.1981e4.name	Whole Dried Bonito
+ITEM.1981e4.desc	No light ramen can do without this distinctive stock.
+ITEM.19823c.name	Dried Mackerel
+ITEM.19823c.desc	A strong stock with an oily fish taste. Used for soba, too.
+ITEM.198294.name	Dried Scad
+ITEM.198294.desc	Richer than bonito. Good for miso soup stock, too.
+ITEM.1982ec.name	Dried Sardines
+ITEM.1982ec.desc	Bold in taste, yet with a surprisingly clean aroma.
+ITEM.198344.name	Shaved Dried Tuna
+ITEM.198344.desc	Flakes of young tuna. A clean, refined flavor.
+ITEM.19839c.name	Kelp
+ITEM.19839c.desc	Goes well with milky white pork bone soup.
+ITEM.1983f4.name	Clams
+ITEM.1983f4.desc	As in miso soup. Good for you, and a touch salty.
+ITEM.19844c.name	Dried Scallops
+ITEM.19844c.desc	A clean finish, with deep, rich savor.
+ITEM.1984a4.name	Leeks
+ITEM.1984a4.desc	Takes away the smell of chicken or pork. Good value.
+ITEM.1984fc.name	Onions
+ITEM.1984fc.desc	Goes in whole, so it won't fall to pieces.
+ITEM.198554.name	Carrots
+ITEM.198554.desc	Vitamin A, good for the eyes. Tones down sourness.
+ITEM.1985ac.name	Chinese Cabbage
+ITEM.1985ac.desc	Mild. Good in salads, hot pots, stews, you name it.
+ITEM.198604.name	Cabbage
+ITEM.198604.desc	Adds natural sweetness to stock. Good raw, too.
+ITEM.19865c.name	Dried Shiitake
+ITEM.19865c.desc	Nothing beats it for bringing out other stocks.
+ITEM.1986b4.name	Garlic
+ITEM.1986b4.desc	Use a sensible amount for a mellow aroma.
+ITEM.19870c.name	Ginger
+ITEM.19870c.desc	Clears meat and fish smells, and adds a nice scent.
+ITEM.198764.name	Yuzu
+ITEM.198764.desc	A citrus fruit. Cuts the grease and sharpens the taste.
+ITEM.1987bc.name	Apple
+ITEM.1987bc.desc	Fresh scent and fruity tartness add depth. Low-calorie.
+ITEM.198814.name	Lard
+ITEM.198814.desc	Pure pork fat. Easier to measure than back fat.
+ITEM.19886c.name	Fried Veggie Stock
+ITEM.19886c.desc	Made from bean sprouts pan-fried in lard.
+ITEM.198a24.name	Leek Bits on Top
+ITEM.198a24.desc	Chopped leek added last, over the toppings. A basic.
+ITEM.198a7c.name	Shredded Nori
+ITEM.198a7c.desc	Sprinkled over the toppings at the end. Smells great.
+ITEM.198ad4.name	Red Ginger
+ITEM.198ad4.desc	Clears smells. A Kyushu ramen classic.
+ITEM.198b2c.name	Burnt Garlic
+ITEM.198b2c.desc	Sliced and fried until the smell goes and it's toasty.
+ITEM.198b84.name	Pickled Plum
+ITEM.198b84.desc	So sour it makes your mouth water. Whets the appetite.
+ITEM.198bdc.name	Chives on Top
+ITEM.198bdc.desc	Chives over the toppings. A nice touch of green.
+ITEM.198ce4.name	Half Soy Egg
+ITEM.198ce4.desc	Slowly steeped in a rich soy and minced chicken broth.
+ITEM.198d3c.name	Soy Egg, Halved
+ITEM.198d3c.desc	One whole egg, kindly cut to a size that's easy to eat.
+ITEM.198d94.name	Naruto Fish Cake
+ITEM.198d94.desc	A Tokyo ramen classic. White with a pretty swirl.
+ITEM.198dec.name	Butter
+ITEM.198dec.desc	Very pure butter, made from fresh cow's milk.
+ITEM.198e44.name	Roast Pork Loin
+ITEM.198e44.desc	Not much fat. Best in light soups.
+ITEM.198e9c.name	Roast Pork Belly
+ITEM.198e9c.desc	Nice and fatty. Stands up to a rich soup.
+ITEM.198ef4.name	Nori Sheet
+ITEM.198ef4.desc	A hint of the sea. Good nori won't fall apart in soup.
+ITEM.198f4c.name	Sliced Cheese
+ITEM.198f4c.desc	Dairy. Suits rich soups, and very nourishing.
+ITEM.198fa4.name	Beef Offal
+ITEM.198fa4.desc	It has a smell, but a savor that's all its own.
+ITEM.198ffc.name	Leek Strips
+ITEM.198ffc.desc	White leek in fine strips. Pretty, and crisp to bite.
+ITEM.199054.name	Bamboo Shoots
+ITEM.199054.desc	Menma. A crunchy break from noodles. Everyone likes it.
+ITEM.1990ac.name	Bean Sprouts
+ITEM.1990ac.desc	Crisp, crunchy, and a joy to chew.
+ITEM.199104.name	Sweet Corn
+ITEM.199104.desc	Pops in your mouth and fills it with sweetness.
+ITEM.19915c.name	Spinach
+ITEM.19915c.desc	King of the greens. Superb color and nutrition.
+ITEM.1991b4.name	Wood Ear
+ITEM.1991b4.desc	A mild mushroom with bite. Lots of fiber, no calories.
+ITEM.19920c.name	Kimchi
+ITEM.19920c.desc	The spicy pickle we all know. Tart, and livens up the taste.
+ITEM.199264.name	Radish Sprouts
+ITEM.199264.desc	A little spicy, crisp to bite, and very refreshing.
+ITEM.1992bc.name	Snow Peas
+ITEM.1992bc.desc	Ramen is short on green, so these add nice color.
+ITEM.199314.name	Small Shrimp
+ITEM.199314.desc	They may be little, but they're firm and springy.
+ITEM.19936c.name	Wakame Seaweed
+ITEM.19936c.desc	The natural taste of the sea. Healthy and light.
+ITEM.1993c4.name	Salmon Roe
+ITEM.1993c4.desc	Soft, then pop! You won't find another bite like it.
+ITEM.1994cc.name	Fried Egg
+ITEM.1994cc.desc	That runny yolk is a dream! Wait, and it sets right through.
+ITEM.199524.name	Extra Pork Loin
+ITEM.199524.desc	Roast pork loin, piled up high.
+ITEM.19957c.name	Shredded Chicken
+ITEM.19957c.desc	Boiled young chicken. Also used on cold ramen.
+ITEM.1995d4.name	Melting Pork
+ITEM.1995d4.desc	Top-grade roast pork leg that melts in your mouth.
+ITEM.19962c.name	Pork Cubes
+ITEM.19962c.desc	Braised until the fat is gone. Tender and juicy.
+ITEM.199684.name	Spicy Cod Roe
+ITEM.199684.desc	Mentaiko. A pleasant sting that whets the appetite.
+ITEM.1996dc.name	Natto
+ITEM.1996dc.desc	Sticky and smelly, but so good for you.
+ITEM.199734.name	Grated Yam
+ITEM.199734.desc	Light and smooth. A nice rest between bites.
+ITEM.19978c.name	Matsutake
+ITEM.19978c.desc	A mushroom with a glorious scent. Makes a bowl look grand.
+ITEM.1997e4.name	Leek Rings
+ITEM.1997e4.desc	Cut a bit bigger than leek bits, so you taste them more.
+ITEM.19983c.name	Bok Choy
+ITEM.19983c.desc	Lovely green, healthy, handy, but a bit pricey.
+ITEM.199894.name	Candy Chocolate
+ITEM.199894.desc	Bright chocolate drops. Hmm, how... original.
+ITEM.1999f4.name	Extra Pork Belly
+ITEM.1999f4.desc	A whole bowlful of roast pork. Now that's a meal.
+ITEM.199a4c.name	Extra Pork Cubes
+ITEM.199a4c.desc	Melts in the mouth. Juicy, tender, a little sweet.
+ITEM.199aa4.name	Kamaboko
+ITEM.199aa4.desc	Mild, tasty fish cake. A must in Wakayama ramen.
+ITEM.199afc.name	Extra Green Leek
+ITEM.199afc.desc	A mountain of green leek. Makes a real impact.
+ITEM.199b54.name	Extra Leek Strips
+ITEM.199b54.desc	White leek in sesame oil and chili oil. Spicy!
+ITEM.199bac.name	Extra Sprouts
+ITEM.199bac.desc	Keeps things light, even in a heavy soup.
+ITEM.199c04.name	Spiny Lobster
+ITEM.199c04.desc	A real show-off of a topping. Expensive, of course.
+ITEM.199c5c.name	Fried Pork Cutlet
+ITEM.199c5c.desc	Paigu: pork loin, seasoned and deep-fried.
+ITEM.199cb4.name	Grilled Eel
+ITEM.199cb4.desc	Costly, and a lot of work, but packed with stamina!
+ITEM.199d0c.name	Shark Fin
+ITEM.199d0c.desc	Soft, silky, and springy. Enough to make you drool.
+ITEM.199d64.name	Chop Suey
+ITEM.199d64.desc	Vegetables, quail eggs and shrimp. A balanced meal.
+ITEM.199dbc.name	Cream Stew
+ITEM.199dbc.desc	Smooth and creamy white stew.
+ITEM.199e14.name	Curry
+ITEM.199e14.desc	Everybody loves curry. This one is made for ramen.
+ITEM.199e6c.name	Mapo Tofu
+ITEM.199e6c.desc	A Chinese classic. Tofu that's superbly hot and thick.
+ITEM.199ec4.name	Meat & Veggies
+ITEM.199ec4.desc	Meat, cabbage, garlic chives and more, stir-fried.
+ITEM.199f1c.name	Blue Crab
+ITEM.199f1c.desc	The rich crab butter seeps into the soup.
+ITEM.199f74.name	Fried Tofu
+ITEM.199f74.desc	A big slice. What's good in miso soup is good with miso.
+ITEM.199fcc.name	Minced Meat
+ITEM.199fcc.desc	Crumbly minced meat, nicely seasoned.
+ITEM.19a024.name	Stir-Fried Veggies
+ITEM.19a024.desc	Cabbage, carrots, bean sprouts and so on, stir-fried.
+ITEM.19a07c.name	Chocolate Bar
+ITEM.19a07c.desc	A sweet scent of cocoa drifts up from it.
+ITEM.19a184.name	Ring of Pork Loin
+ITEM.19a184.desc	Roast pork loin laid all around the rim of the bowl.
+ITEM.19a1dc.name	Floating Chives
+ITEM.19a1dc.desc	Chives scattered on the soup for extra flavor.
+ITEM.19a234.name	Floating Leek Bits
+ITEM.19a234.desc	The most common garnish. Takes away any smell.
+ITEM.19a28c.name	Ring of Nori
+ITEM.19a28c.desc	Set along the rim, so it won't soak up soup and go limp.
+ITEM.19a2e4.name	Sesame Seeds
+ITEM.19a2e4.desc	Nutty and healthy. Full of calcium, above all.
+ITEM.19a33c.name	Wontons
+ITEM.19a33c.desc	Soft and slippery, filled with shrimp, crab and more.
+ITEM.19a394.name	Gold Leaf
+ITEM.19a394.desc	A sprinkle of gold. It doesn't get fancier than this.
+ITEM.19a3ec.name	Tofu
+ITEM.19a3ec.desc	Cut into little cubes. Healthy and well balanced.
+ITEM.19a444.name	Ring of Lettuce
+ITEM.19a444.desc	Best in fall and winter. Fresh, juicy, and crisp.
+ITEM.19a4f4.name	????????
+ITEM.19a4f4.desc	You don't have this one yet.

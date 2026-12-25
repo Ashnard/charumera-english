@@ -67,7 +67,7 @@ class Formats(unittest.TestCase):
         exe = DISC.read("RAHMEN/SLPS_024.15")
         t = items(exe)
         self.assertEqual(t[0][1].decode("cp932").strip("\u3000"), "普通のドンブリ")
-        self.assertEqual(len(t), 53)
+        self.assertEqual(len(t), 159)
 
     def test_ids_are_unique(self):
         ids = [x["id"] for r in rows(DISC).values() for x in r]

@@ -36,7 +36,10 @@ each `EVT_DATA` entry is a container too.
 - Load buffers are fixed: 0x50000 bytes for `RMN_OBJE.RPS`, 0xE000 for an event file. Event 25 is nearly full.
 
 ## Text in the EXE (loaded at 0x150000)
-- 53 item records from 0x196EA4, 0x108 bytes each: 16-byte name, two NULs, 60-byte description in rows of 10 cells.
+- 159 item records from 0x196EA4, 0x58 bytes each: 16-byte name, two NULs, 60-byte description in rows of 10 cells, two
+  NULs, picture number and group. The game reads both as ordinary strings, so English may use 17 and 61 bytes.
+- The blackboard shows a name row and three rows of about 118 pixels; toppings (from 0x198A24) have a size tag after 96
+  pixels of the name row, and drawn chalk covers the end of the third row.
 - 0x150508 memory card title, 0x19E094 default shop title, 0x150040 characters that may not start a line (not text).
 
 ## Text drawing (from disassembly)

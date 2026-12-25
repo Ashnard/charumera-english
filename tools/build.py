@@ -17,7 +17,7 @@ import font  # noqa: E402
 import pack  # noqa: E402
 import script  # noqa: E402
 from extract import ROOT, SHA1, check_image, containers, find_image, japanese, rows  # noqa: E402
-from formats import DATA_LEN, Cvf, Disc  # noqa: E402
+from formats import DATA_LEN, Cvf, Disc, put_items  # noqa: E402
 
 BUILD = ROOT / "build"
 MAIN_LIMIT, EVENT_LIMIT = 0x50000, 0xE000  # the game's fixed load buffers
@@ -80,7 +80,7 @@ def english_files(disc):
     changes, pieces = script.changes(glyphs, {r["id"]: r["jp"] for f in rows(disc).values() for r in f})
     out = script_files(disc, changes)
     out["RAHMEN/KITCHEN.CVF"] = kitchen.build({0: font.patch(kitchen[0], glyphs)})
-    out["RAHMEN/SLPS_024.15"] = patch_exe(disc.read("RAHMEN/SLPS_024.15"), glyphs, pieces)
+    out["RAHMEN/SLPS_024.15"] = patch_exe(put_items(disc.read("RAHMEN/SLPS_024.15"), changes.get("ITEM", {})), glyphs, pieces)
     return out
 
 
