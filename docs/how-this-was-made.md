@@ -78,3 +78,5 @@ You need Python 3.10 or later on Windows, and your own disc image.
 
 In PCSX-Redux, `tools/debug/scene.lua` makes New Game open any scene, and `tools/debug/limits.lua` logs how close a run comes to
 the game's memory limits.
+`tools/debug/codecheck.lua` reports any change to the program code in memory. It was added after version 0.9, where typing a
+name could overwrite part of the save screen's code.

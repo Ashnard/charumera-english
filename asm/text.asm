@@ -341,9 +341,9 @@ read_code:
     jal     narrow
     move    t7,s1
     move    s1,a1
-    lui     v0,0x1E
-    sltu    v0,t6,v0
-    bnez    v0,@@push
+    srl     v0,t6,17            ; names lie in 0x1E0000..0x1FFFFF, the sheets in the heap (0x80000000 and up)
+    li      v1,0x1E0000 >> 17
+    bne     v0,v1,@@push
     nop
     jal     place_cursor
     nop
@@ -475,7 +475,10 @@ write_name_2:                   ; s1 = count, s2 = array, t6 = name
     addiu   sp,sp,0x20
 
 ; t6 = name, t7 = place, a1 = its code: sets the cursor position of the next place. Uses v0, v1, t0, t1, t2.
+; The table has room for 12 places. Game code follows it, so any other place is left alone.
 place_cursor:
+    sltiu   v0,t7,12
+    beqz    v0,@@skip
     move    t2,ra
     li      t1,cursor
     li      v0,SHOP_NAME
@@ -499,8 +502,10 @@ place_cursor:
     lw      v1,0(t1)
     nop
     addu    v1,v1,v0
-    jr      t2
     sw      v1,8(t1)
+@@skip:
+    jr      t2
+    nop
 
 ; a1 = code -> a1 = the narrow letter for a full-width one, or the same code. Uses v0, v1, t0, t1.
 narrow:
