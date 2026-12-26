@@ -251,7 +251,7 @@ def title(movie, logo):
     x, y, w, h = LOGO
     new[y:y + h, x:x + w] = np.asarray(logo((w, h)), float) / 255
     movie = bytearray(movie)
-    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
+    with ProcessPoolExecutor(min(int(os.environ.get("JOBS", 6)), os.cpu_count() or 1)) as pool:
         jobs = {n: pool.submit(retitle, n, get(movie, where[n]), len(where[n]) * DATA, old, new) for n in where if n >= FIRST}
         for n, job in jobs.items():
             if job.result():

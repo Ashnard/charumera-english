@@ -14,11 +14,11 @@ MAIN.68.0b4e	A light soup, huh? It's got a pretty good body.
 MAIN.68.0b7c	A mild soup, huh? It's got a pretty good body.
 MAIN.68.0bac	A rich soup, huh? It's got a pretty good body.
 MAIN.68.0bda	It's a greasy soup, but it's got a pretty good body.
-MAIN.68.0c0a	A soup with no fat's fine, but there's no savor. It leaves me wanting more.
-MAIN.68.0c4a	A light soup's fine, but there's no savor. It leaves me wanting more.
-MAIN.68.0c8a	A mild soup's fine, but there's no savor. It leaves me wanting more.
-MAIN.68.0cc8	A rich soup's fine, but there's no savor. It leaves me wanting more.
-MAIN.68.0d08	A greasy soup's fine, but there's no savor. It leaves me wanting more.
+MAIN.68.0c0a	A soup with no fat's fine, but there's no savor. It just doesn't satisfy.
+MAIN.68.0c4a	A light soup's fine, but there's no savor. It just doesn't satisfy.
+MAIN.68.0c8a	A mild soup's fine, but there's no savor. It just doesn't satisfy.
+MAIN.68.0cc8	A rich soup's fine, but there's no savor. It just doesn't satisfy.
+MAIN.68.0d08	A greasy soup's fine, but there's no savor. It just doesn't satisfy.
 MAIN.68.0d44	A soup with no fat's fine, but this one's got bigger problems than that...
 MAIN.68.0d8a	A light soup's fine, but this one's got bigger problems than that...
 MAIN.68.0dd0	A mild soup's fine, but this one's got bigger problems than that...
@@ -102,7 +102,7 @@ MAIN.68.1b1c	These wontons are pretty nice.
 MAIN.68.1b42	Gold leaf?! Now that's really something.
 MAIN.68.1b66	This tofu's pretty nice.
 MAIN.68.1b86	A bowl with a ring of lettuce around it. That's a nice touch.
-MAIN.68.1bba	Hey, how's it going?@?What do you think of my ramen?@?So-so.
+MAIN.68.1bba	Hey, how's it going?@?What do you think of my ramen?@?Not too bad.
 MAIN.68.1bf6	Yeah? Good, good. Glad to hear it.
 MAIN.68.1c20	Hm. How your ramen's doing, huh...?
 MAIN.68.1c3e	All right! Let me have a taste.
@@ -143,7 +143,7 @@ MAIN.68.2176	Mm!! Eight stars!!
 MAIN.68.2192	Okay, I'd say seven stars!
 MAIN.68.21b2	Mm... It's worth six stars.
 MAIN.68.21d0	Well, five stars.
-MAIN.68.21e6	Four stars. You're almost there.
+MAIN.68.21e6	Four stars. Not quite there yet.
 MAIN.68.2202	Three stars. Well, you've got to work on it.
 MAIN.68.2226	I'd give it... two stars.
 MAIN.68.2244	I'd give it... one star...

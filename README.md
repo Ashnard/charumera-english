@@ -3,7 +3,7 @@
 An unofficial English fan translation of *Charumera* (チャルメラ), a 1999 PlayStation game about running a ramen stall
 (SLPS-02415). It is a patch for your own disc image.
 
-**Version 0.9.1.** The story, menus, pictures, street signs and credits are in English. Nobody has yet played it from beginning to
+**Version 0.9.2.** The story, menus, pictures, street signs and credits are in English. Nobody has yet played it from beginning to
 end, so [reports are welcome](https://github.com/Ashnard/charumera-english/issues).
 
 **[Download the patch](https://github.com/Ashnard/charumera-english/releases)**
@@ -14,7 +14,7 @@ end, so [reports are welcome](https://github.com/Ashnard/charumera-english/issue
 
 ## Patching
 
-1. Apply `charumera-en-v0.9.1.bps` to `Charumera (Japan).bin` with a BPS patcher such as Flips or Rom Patcher JS. If your copy is
+1. Apply `charumera-en-v0.9.2.bps` to `Charumera (Japan).bin` with a BPS patcher such as Flips or Rom Patcher JS. If your copy is
    a CHD, extract it first.
 2. Name the result `Charumera (English).bin` and save this beside it as `Charumera (English).cue`:
 
@@ -30,9 +30,9 @@ end, so [reports are welcome](https://github.com/Ashnard/charumera-english/issue
 | | Original | Patched |
 |---|---|---|
 | Size | 168,866,544 bytes | 168,866,544 bytes |
-| CRC32 | `268086db` | `5fb58ebf` |
-| MD5 | `5fd00dac5b1d64274e99ddf036589cbf` | `2678d1e83d4aea089acb653b14e05bc7` |
-| SHA-1 | `dd9dc5cb453ae5f4336e9fcc7977feed55dae552` | `46a89591b4590e3f49df5a42240e75bc5935f6d1` |
+| CRC32 | `268086db` | `516ba6ea` |
+| MD5 | `5fd00dac5b1d64274e99ddf036589cbf` | `b4c16d84537e213677fefdc843807c44` |
+| SHA-1 | `dd9dc5cb453ae5f4336e9fcc7977feed55dae552` | `4d210e6ff7d4fdc7174d032dc2fbf2a12664199d` |
 
 ## Known issues
 
@@ -42,6 +42,8 @@ end, so [reports are welcome](https://github.com/Ashnard/charumera-english/issue
 
 ## Changes
 
+- **0.9.2:** corrects about 200 lines after a second review of the whole script and test play of every chapter, and puts more
+  background signs into English.
 - **0.9.1:** fixes a freeze on the save screen after typing a name for the stall or a ramen.
 
 ## Credits and disclaimer

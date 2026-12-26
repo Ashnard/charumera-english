@@ -46,6 +46,10 @@ from the fan-translation playbook by [mtlgames](https://github.com/mtlgames). Th
 - The save screens were compared with the Japanese ones. Saving, loading and playing on work, also from a Japanese save.
 - Scripted random play ran for about 8.5 hours of game time without a crash.
 - The sounds were checked for speech by their spectrograms, as the AI cannot listen. No spoken lines were found.
+- For version 0.9.2, separate AI reviewers read the whole script beside the Japanese and looked through 2,176 screenshots from
+  every scene, and four AI playtesters played with the controller, turn by turn: a new game, the menus and saving, and the
+  start of every chapter. Their reports led to about 200 corrected lines and more signs in English. Logging of the lines drawn
+  on screen confirmed about 97% of the story text in the scene tour.
 - The patch was applied to a clean copy of the disc. The result was identical to the build and started normally. A check for
   original game data stored in the patch found none.
 
@@ -63,6 +67,8 @@ You need Python 3.10 or later on Windows, and your own disc image.
 2. Unpack [mkpsxiso 2.30](https://github.com/Lameguy64/mkpsxiso/releases/tag/v2.30) into `tools/mkpsxiso/` and
    [armips 0.11](https://github.com/Kingcom/armips) into `tools/armips/`.
 3. Run `pip install pillow numpy`.
+
+If the build stops because memory is short, set the environment variable `JOBS` to 2; it limits the work done at once on the movie.
 
 | Command | Does |
 |---|---|

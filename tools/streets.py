@@ -67,7 +67,7 @@ SIGNS = {
     7: ((802, 190, 92, 13, "d", "Naruto Industries", "P"),),
     9: ((206, 86, 33, 13, "l", "TEA SHOP", "T"), (144, 93, 10, 12, "d", "TEA", "Tr"),
         (722, 157, 45, 21, "l", "Souvenirs/Sasaki", "P"), (931, 171, 31, 15, "d", "Inn", "B"), (985, 171, 39, 15, "d", "Tamaya", "B")),
-    10: ((852, 6, 35, 8, "l", "BISTRO", "T"), (1176, 73, 9, 38, "d", "GIRLS HS", "Tr"), (1203, 73, 6, 19, "l", "FAIR", "Tr"),
+    10: ((852, 6, 35, 8, "l", "BISTRO", "T"), (1176, 73, 9, 38, "d", "GIRLS HS", "Tr"), (1202, 72, 8, 22, "l", "FAIR", "Tr", (1203, 73, 6, 19)),
          (1217, 64, 20, 5, "d", "MARIA", "T"), (1273, 74, 7, 25, "d", "CLINIC", "Tr"), (1249, 73, 20, 15, "d", "NEWS", "T")),
     11: ((458, 193, 72, 11, "l", "Yamada Tofu", "P"), (494, 204, 45, 13, "l", "Tofu", "B"),
          (627, 188, 48, 13, "d", "Tampopo", "P"), (934, 182, 44, 12, "d", "Noodles", "P"),
@@ -105,7 +105,7 @@ SIGNS = {
          (603, 45, 25, 11, "d", "OKADA", "T"), (353, 152, 56, 18, "d", "Soba", "B"), (360, 200, 42, 13, "l", "Koishiya", "P"),
          (341, 205, 10, 32, "l", "SOBA", "Tr"), (481, 152, 62, 24, "l", "Sake & Miso/Kubota", "P"),
          (461, 193, 49, 10, "l", "Kubota Sake", "P", (459, 193, 62, 10)), (503, 208, 23, 20, "l", "Sake", "P"),
-         (616, 205, 24, 9, "l", "GRILL", "T"), (613, 214, 30, 8, "l", "BURATTEI", "T"), (665, 24, 28, 12, "l", "ABACUS", "T"),
+         (616, 205, 24, 9, "l", "GRILL", "T"), (613, 214, 30, 8, "l", "BURATTEI", "T"), (671, 25, 24, 10, "l", "ABACUS", "T"),
          (1136, 2, 30, 7, "d", "NARUTO", "T"), (1131, 58, 38, 7, "d", "TIDY TOWN", "T"),
          (993, 99, 46, 12, "d", "Donburako", "P"), (1088, 127, 25, 9, "l", "SNACK", "T"), (1091, 214, 34, 10, "l", "Sudaratei", "P", (1091, 214, 42, 10)),
          (1219, 84, 25, 10, "l", "Kuchibue", "P", (1219, 83, 42, 12)), (1193, 227, 30, 8, "d", "AT WORK", "T")),
@@ -118,7 +118,7 @@ MOVED = {
     (1, 450, 180): (0, -8), (1, 463, 200): (0, -8), (1, 737, 177): (-1, 0), (1, 776, 10): (0, 1), (1, 1061, 41): (0, 4),
     (3, 137, 91): (-4, -1), (3, 536, 24): (5, 0), (3, 250, 185): (5, 0), (3, 700, 98): (1, 0), (6, 246, 169): (0, 5), (7, 802, 190): (38, 0), (10, 852, 6): (0, 2),
     (11, 934, 182): (0, -1), (11, 978, 213): (0, -1), (13, 24, 146): (0, -1), (14, 774, 189): (2, 0), (14, 833, 200): (2, 0),
-    (15, 485, 180): (0, 3), (19, 52, 139): (1, 0), (19, 299, 2): (1, -1), (19, 497, 1): (1, 0), (19, 665, 24): (1, 0),
+    (15, 485, 180): (0, 3), (19, 52, 139): (1, 0), (19, 299, 2): (1, -1), (19, 497, 1): (1, 0), (19, 671, 25): (1, 0),
     (19, 1219, 84): (0, 2)}
 # Signs taken in when the shop closes: (street, x, y): first picture without it
 CLOSED = {
@@ -130,12 +130,15 @@ CLOSED = {
 # the same for shop pictures (entries of EV_BG.CVF), added to the ones in gfx.SHOPS
 MENU = ("COD ROE", "JAPANESE", "OIL&CHILI", "NAPOLITAN", "MEATSAUCE", "CARBONARA", "EBI PILAF", "CURRY RICE", "KATSU")
 SHOPS = {
+    61: ((59, 41, 19, 10, "l", " ", "T"),),  # strokes left of the old name
     63: ((118, 150, 24, 35, "d", "ONE IN/EVERY/HOME!", "Tr"), (124, 193, 12, 33, "d", "BIG SALE", "Tr")),
     64: tuple((275, y, 37, 9, "d", dish, "T") for y, dish in zip((9, 21, 33, 46, 59, 73, 86, 98, 111), MENU)),
+    66: ((233, 47, 7, 32, "d", "DINER", "Tr"), (103, 141, 14, 21, "d", "DRIED/SQUID", "Tr")),
     68: ((111, 47, 9, 34, "d", "DINER", "Tr"),
          *((x, 110, 14, 14, "d", c, "B") for c, x in zip("FOOD", (157, 175, 192, 209)))),
     71: ((169, 104, 44, 12, "l", "Tofu", "B"),),
     72: ((1, 104, 27, 12, "l", "fu", "B"), (152, 112, 8, 25, "d", "KAWADA", "Tr")),
+    85: ((145, 102, 34, 8, "l", "BISTRO", "T"),),
 }
 
 
@@ -279,6 +282,12 @@ def build(cvf, glyphs):
     return out
 
 
+# the girls' school street as seen behind the stall's curtain, at three hours: 220x56 pictures without a palette
+CURTAIN = 30, 31, 32
+SCHOOL = ((65, 2, 8, 22, "l", "FAIR", "Tr", (66, 3, 6, 19)), (86, 0, 8, 20, "l", "FAIR", "Tr", (87, 0, 6, 19)),
+          (113, 0, 8, 29, "d", "GIRLS", "Tr"))
+
+
 def shops(cvf, done, glyphs):
     """Letter more signs in the shop pictures. done = {entry: bytes} from gfx.build_scenes, changed in place."""
     for n, signs in SHOPS.items():
@@ -290,4 +299,13 @@ def shops(cvf, done, glyphs):
         for sign in signs:
             letter(px, rows, colours, sign, glyphs)
         pic.px = px.ravel().tolist()
+        done[n] = pic.bytes()
+    for n in CURTAIN:
+        pic = Picture(cvf[n])
+        used, px = np.unique(np.array(pic.px).reshape(pic.h, pic.w), return_inverse=True)
+        px = px.reshape(pic.h, pic.w)
+        colours = np.stack([(used >> s & 31) << 3 for s in (0, 5, 10)], -1)[None].astype(np.int32)
+        for sign in SCHOOL:
+            letter(px, np.zeros(px.shape, np.int16), colours, sign, glyphs)
+        pic.px = used[px].ravel().tolist()
         done[n] = pic.bytes()
